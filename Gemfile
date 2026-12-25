@@ -1,5 +1,6 @@
-ruby_version_file = File.expand_path(".ruby-version", __dir__)
-ruby File.read(ruby_version_file).chomp if File.readable?(ruby_version_file)
+# Any 3.2 patch release from 3.2.2 up. CI and Docker use the latest 3.2.x,
+# because hosted runners only carry the newest patch of each series.
+ruby "~> 3.2.2"
 source "https://rubygems.org"
 
 group :production do

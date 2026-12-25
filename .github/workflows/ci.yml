@@ -35,9 +35,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Reads the Ruby version from .ruby-version.
+      # The latest 3.2.x; runner images only carry the newest patch release.
       - uses: ruby/setup-ruby@v1
         with:
+          ruby-version: "3.2"
           bundler-cache: true
 
       - name: Run specs

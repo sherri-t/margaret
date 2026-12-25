@@ -57,7 +57,7 @@ Click any image to open it at full size.
 
 ## Requirements
 
-- Ruby 3.2.2
+- Ruby 3.2 (3.2.2 or a later 3.2.x)
 - PostgreSQL
 - Bundler
 

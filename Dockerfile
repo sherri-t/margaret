@@ -1,4 +1,4 @@
-FROM ruby:3.2.2-slim
+FROM ruby:3.2-slim
 
 ENV RACK_ENV=production \
     PORT=8080 \
@@ -11,7 +11,7 @@ RUN apt-get update \
 
 WORKDIR /app
 
-COPY Gemfile Gemfile.lock .ruby-version /app/
+COPY Gemfile Gemfile.lock /app/
 RUN bundle config set --local deployment true \
     && bundle config set --local without "development test" \
     && bundle install
