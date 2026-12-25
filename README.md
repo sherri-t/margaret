@@ -2,7 +2,7 @@
 
 This is a personal fork of [Stringer](https://github.com/stringer-rss/stringer), the self-hosted, anti-social RSS reader.
 
-It was a COVID/lockdown era project, and I ran it for a few years on a home server. There are many modifications to make it work -exactly- how I preferred things to be. I figured if I'm going to rage-create a Google Reader alternative, I might as well make it exactly how I like it.  So it's as customized of a project as you're going to get. 
+It was a COVID/lockdown era project (2021) which I've recently decided to add to Github. I ran it for a few years on a home server, and as such totally missed out on the algorithm-based feed phenomenon. There are many modifications to make it work -exactly- to my specifications. I figured if I'm going to rage-create a Google Reader alternative, I might as well make it just how I like it.  So it's as customized of a project as you're going to get. 
 
 Customizations include workflows that dedupe feed entries, tagging, a *very* simple search feature, and the ability to add notes both to a specific post and in a sidebar (you know how you get ideas and drop it on a sticky note on your desktop (virtual or physical) and then forget about it...this was meant to contain that mess in its own sandbox.)
 
