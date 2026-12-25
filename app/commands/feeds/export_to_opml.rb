@@ -9,7 +9,7 @@ class ExportToOpml
     builder = Nokogiri::XML::Builder.new do |xml|
       xml.opml(version: "1.0") do
         xml.head do
-          xml.title "Feeds from Stringer"
+          xml.title "Feeds from margaret"
         end
         xml.body do
           @feeds.each do |feed|

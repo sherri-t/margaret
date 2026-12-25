@@ -4,13 +4,14 @@ require "sinatra/flash"
 require "sinatra/contrib/all"
 require "rack/ssl"
 require "json"
+require "webrick"
 require "i18n"
 require "will_paginate"
 require "will_paginate/active_record"
 require "sprockets"
 require "sprockets-helpers"
 require "securerandom"
-
+#ALTER SEQUENCE public.stories_id_seq RESTART 1;
 require_relative "app/helpers/authentication_helpers"
 require_relative "app/repositories/user_repository"
 require_relative "config/asset_pipeline"
@@ -18,7 +19,7 @@ require_relative "config/asset_pipeline"
 I18n.load_path += Dir[File.join(File.dirname(__FILE__), "config/locales", "*.yml").to_s]
 I18n.config.enforce_available_locales = false
 
-class Stringer < Sinatra::Base
+class Margaret < Sinatra::Base
   # need to exclude assets for sinatra assetpack, see https://github.com/swanson/stringer/issues/112
   use Rack::SSL, exclude: ->(env) { env["PATH_INFO"] =~ %r{^/(js|css|img)} } if ENV["ENFORCE_SSL"] == "true"
 
@@ -32,10 +33,11 @@ class Stringer < Sinatra::Base
     set :views, "app/views"
     set :public_dir, "app/public"
     set :root, File.dirname(__FILE__)
-
+    set :bind, '0.0.0.0'
+    set :port, 8181
     enable :sessions
     set :session_secret, ENV["SECRET_TOKEN"] || SecureRandom.hex(32)
-    enable :logging
+    #enable :logging
     enable :method_override
 
     ActiveRecord::Base.include_root_in_json = false
@@ -56,20 +58,20 @@ class Stringer < Sinatra::Base
       erb "js/#{name}.js".to_sym, layout: false, locals: locals
     end
 
-    def t(*args)
-      I18n.t(*args)
+    def t(*args, **options)
+      I18n.t(*args, **options)
     end
   end
 
   before do
     I18n.locale = ENV["LOCALE"].blank? ? :en : ENV["LOCALE"].to_sym
-
+    
     if !authenticated? && needs_authentication?(request.path)
       session[:redirect_to] = request.fullpath
       redirect "/login"
     end
   end
-
+  
   get "/" do
     if UserRepository.setup_complete?
       redirect to("/news")
@@ -83,4 +85,9 @@ require_relative "app/controllers/stories_controller"
 require_relative "app/controllers/first_run_controller"
 require_relative "app/controllers/sessions_controller"
 require_relative "app/controllers/feeds_controller"
+require_relative "app/controllers/metadata_controller"
 require_relative "app/controllers/debug_controller"
+
+# Start the built-in server only when run directly (`ruby app.rb`), so rake
+# tasks and config.ru can load the app without booting it.
+Margaret.run! if $PROGRAM_NAME == __FILE__

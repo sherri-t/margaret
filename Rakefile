@@ -1,5 +1,5 @@
-require "bundler"
-Bundler.setup
+#require "bundler"
+#Bundler.setup
 
 require "rubygems"
 require "net/http"
@@ -70,7 +70,7 @@ end
 desc "Start server and serve JavaScript test suite at /test"
 task :test_js do
   require_relative "./spec/javascript/test_controller"
-  Stringer.run!
+  Margaret.run!
 end
 
 begin

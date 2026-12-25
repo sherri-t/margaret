@@ -1,16 +1,17 @@
 <div class="setup" id="feed-setup">
-  <h1><%= t('import.title') %></h1>
-  <h2><%= t('import.subtitle') %></h2>
+  <% if Feed.none? %>
+    <h1><%= t('import.empty_title', default: 'Add feeds to populate this page') %></h1>
+  <% else %>
+    <h1><%= t('import.fields.import', default: 'Import') %></h1>
+  <% end %>
 
   <hr />
-  <p>
-    <%= t('import.description', :link => '<a href="https://www.google.com/reader/subscriptions/export?hl=en">'+t('import.export')+'</a>') %>
-  </p>
-  <hr />
+
+  <p class="import-hint"><%= t('import.hint', default: 'Import an OPML file from another reader, or add a single feed by its address.') %></p>
 
   <form id="import" method="POST" action="/feeds/import" enctype="multipart/form-data">
-    <input id="opml_file" name="opml_file" type="file" title="<%= t('import.fields.import') %>" class="btn-primary" />
-    <a href="/setup/tutorial" id="skip" class="btn pull-right"><%= t('import.fields.not_now') %></a>
+    <input id="opml_file" name="opml_file" type="file" title="<%= t('import.fields.import', default: 'Import') %>" class="btn-primary" />
+    <a class="btn btn-primary pull-right" id="add-single-feed" href="/feeds/new"><%= t('import.add_feed', default: 'Add a feed') %></a>
   </form>
 </div>
 

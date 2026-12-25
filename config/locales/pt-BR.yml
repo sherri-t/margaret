@@ -51,7 +51,7 @@ pt-BR:
       flash:
         passwords_dont_match: Hey, a confirmação de senha não confere. Tente novamente.
       subtitle: 'Existe apenas um usuário: você.'
-      title: Stringer é
+      title: margaret é
   flash:
     cookies_required: Bem, isso é estranho. É necessário habilitar Cookies para que o aplicativo funcione corretamente.
     js_required: Bem, isso é estranho. É necessário habilitar Javascript para que o aplicativo funcione corretamente.
@@ -70,7 +70,7 @@ pt-BR:
     import: Importar
     logout: Sair
     support: Suporte
-    title: stringer | seu companheiro de rss
+    title: margaret | seu companheiro de rss
   partials:
     action_bar:
       add_feed: Adicionar um feed
@@ -126,7 +126,7 @@ pt-BR:
         wrong_password: Esta senha está incorreta. Tente novamente.
       rss: RSS
       subtitle: Bem vindo novamente, amigo.
-      title: Stringer fala
+      title: margaret fala
   starred:
     next: Próximo
     of: de
@@ -151,6 +151,6 @@ pt-BR:
     simple: simples
     start: Começar a leitura
     subtitle: Aqui está o manual de instruções.
-    title: 'Stringer é '
+    title: 'margaret é '
     your_feeds: seus feeds
     your_stories: suas histórias

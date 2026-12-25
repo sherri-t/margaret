@@ -5,34 +5,36 @@ app_require "repositories/story_repository"
 
 describe StoryRepository do
   describe ".add" do
-    let(:feed) { double(url: "http://blog.golang.org/feed.atom") }
+    let(:feed) do
+      double(id: 1, url: "http://blog.golang.org/feed.atom", dedupe_permalink: false, dedupe_entryid: false)
+    end
     before do
       allow(Story).to receive(:create)
     end
 
     it "normalizes story urls" do
-      entry = double(url: "//blog.golang.org/context", title: "", content: "").as_null_object
+      entry = double(id: "1", url: "//blog.golang.org/context", title: "", content: "", categories: []).as_null_object
       expect(StoryRepository).to receive(:normalize_url).with(entry.url, feed.url)
 
-      StoryRepository.add(entry, feed)
+      StoryRepository.add(entry, feed, {})
     end
 
     it "deletes line and paragraph separator characters from titles" do
-      entry = double(title: "n\u2028\u2029", content: "").as_null_object
+      entry = double(id: "1", title: "n\u2028\u2029", content: "", categories: []).as_null_object
       allow(StoryRepository).to receive(:normalize_url)
 
       expect(Story).to receive(:create).with(hash_including(title: "n"))
 
-      StoryRepository.add(entry, feed)
+      StoryRepository.add(entry, feed, {})
     end
 
     it "deletes script tags from titles" do
-      entry = double(title: "n<script>alert('xss');</script>", content: "").as_null_object
+      entry = double(id: "1", title: "n<script>alert('xss');</script>", content: "", categories: []).as_null_object
       allow(StoryRepository).to receive(:normalize_url)
 
       expect(Story).to receive(:create).with(hash_including(title: "n"))
 
-      StoryRepository.add(entry, feed)
+      StoryRepository.add(entry, feed, {})
     end
   end
 

@@ -23,3 +23,25 @@ bin/
 db/*.sqlite
 .DS_Store
 .localeapp
+
+# Local-only files that must never be published
+/_private/
+.env
+.env.*
+!.env.example
+*.dump
+*.sql.gz
+*.pid
+
+# Editor and local tool settings
+*.swp
+.idea/
+.vscode/
+/.c*
+
+# Database backups (contain personal data and credentials)
+/home_bkup*
+/april_backup*
+
+# Locally installed gems
+/vendor/bundle/

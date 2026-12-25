@@ -346,7 +346,7 @@ h6 {
   .navbar .nav > li > ul {
     padding-top: 13px;
     top: 80%;
-    background-color: white\9; }
+    background-color: white; }
     .navbar .nav > li > ul:before {
       content: "";
       border-style: solid;
@@ -361,7 +361,7 @@ h6 {
     .navbar .nav > li > ul li:hover ul {
       opacity: 1;
       -webkit-transform: scale(1, 1);
-      display: block\9; }
+      display: block; }
     .navbar .nav > li > ul li ul {
       left: 100%; }
   .navbar .nav > li > a {
@@ -374,7 +374,7 @@ h6 {
       opacity: 1;
       z-index: 100;
       -webkit-transform: scale(1, 1);
-      display: block\9; }
+      display: block; }
   .navbar .nav ul {
     border-radius: 4px;
     left: 15px;
@@ -387,7 +387,7 @@ h6 {
     z-index: -100;
     -webkit-transform: scale(1, 0.99);
     -webkit-transform-origin: 0 0;
-    display: none\9;
+    display: none;
     -webkit-transition: 0.3s ease-out;
     -moz-transition: 0.3s ease-out;
     -o-transition: 0.3s ease-out;
@@ -555,7 +555,6 @@ h6 {
   vertical-align: middle; }
   .dk_container.dk_shown {
     display: inline-block;
-    zoom: 1;
     *display: inline; }
   .dk_container[class*="span"] {
     float: none;
@@ -571,7 +570,7 @@ h6 {
     margin-top: -1px;
     opacity: 1;
     z-index: 10;
-    display: block\9; }
+    display: block; }
   .dk_open .dk_label {
     color: inherit; }
 
@@ -582,7 +581,7 @@ h6 {
   opacity: 0;
   width: 220px;
   z-index: -100;
-  display: none\9;
+  display: none;
   -webkit-transition: 0.3s ease-out;
   -moz-transition: 0.3s ease-out;
   -o-transition: 0.3s ease-out;
@@ -902,16 +901,16 @@ textarea,
     outline: none !important;
     opacity: 0;
     filter: alpha(opacity=0);
-    zoom: 1; }
+     }
   .checkbox.checked .icon,
   .radio.checked .icon {
     background-position: -60px -30px;
     opacity: 1;
-    display: block\9; }
+    display: block; }
   .checkbox.checked .icon-to-fade,
   .radio.checked .icon-to-fade {
     opacity: 0;
-    display: none\9; }
+    display: none; }
   .checkbox.disabled,
   .radio.disabled {
     color: #d7dddd;
@@ -919,21 +918,21 @@ textarea,
     .checkbox.disabled .icon,
     .radio.disabled .icon {
       opacity: 0;
-      display: none\9; }
+      display: none; }
     .checkbox.disabled .icon-to-fade,
     .radio.disabled .icon-to-fade {
       background-position: -30px -60px;
       opacity: 1;
-      display: block\9; }
+      display: block; }
     .checkbox.disabled.checked .icon,
     .radio.disabled.checked .icon {
       background-position: 0 -90px;
       opacity: 1;
-      display: block\9; }
+      display: block; }
     .checkbox.disabled.checked .icon-to-fade,
     .radio.disabled.checked .icon-to-fade {
       opacity: 0;
-      display: none\9; }
+      display: none; }
   .checkbox .icon,
   .checkbox .icon-to-fade,
   .radio .icon,
@@ -956,7 +955,7 @@ textarea,
     opacity: 0;
     top: 0;
     z-index: 2;
-    display: none\9; }
+    display: none; }
 
 .radio .icon,
 .radio .icon-to-fade {
@@ -977,9 +976,9 @@ textarea,
   height: 29px;
   margin: 0 12px 12px 0;
   overflow: hidden;
-  *zoom: 1;
+  *
   display: inline-block;
-  zoom: 1;
+  
   *display: inline;
   -webkit-transition: 0.25s;
   -moz-transition: 0.25s;
@@ -1027,10 +1026,10 @@ textarea,
     display: none;
     position: absolute;
     outline: none !important;
-    display: block\9;
+    display: block;
     opacity: 0.01;
     filter: alpha(opacity=1);
-    zoom: 1; }
+     }
   .toggle.toggle-icon {
     border-radius: 6px 7px 7px 6px; }
     .toggle.toggle-icon.toggle-off {
@@ -1074,7 +1073,7 @@ textarea,
     position: relative;
     vertical-align: middle;
     display: inline-block;
-    zoom: 1;
+    
     *display: inline;
     -webkit-transition: 0.14s linear;
     -moz-transition: 0.14s linear;
@@ -1088,7 +1087,7 @@ textarea,
       .tagsinput .tag:hover .tagsinput-remove-link {
         color: white;
         opacity: 1;
-        display: block\9; }
+        display: block; }
   .tagsinput input {
     background: transparent;
     border: none;
@@ -1116,14 +1115,14 @@ textarea,
   top: 0;
   width: 100%;
   z-index: 2;
-  display: none\9; }
+  display: none; }
   .tagsinput-remove-link:before {
     color: white; }
 
 .tagsinput-add-container {
   vertical-align: middle;
   display: inline-block;
-  zoom: 1;
+  
   *display: inline; }
 
 .tagsinput-add {
@@ -1134,7 +1133,7 @@ textarea,
   margin-bottom: 5px;
   padding: 6px 9px;
   display: inline-block;
-  zoom: 1;
+  
   *display: inline;
   -webkit-transition: 0.25s;
   -moz-transition: 0.25s;
@@ -1230,7 +1229,7 @@ textarea,
   font-size: 16px;
   font-weight: 700;
   display: inline-block;
-  zoom: 1;
+  
   *display: inline; }
   .pager li:first-child > a, .pager li:first-child > span {
     border-left: none;
@@ -1241,19 +1240,19 @@ textarea,
     .pager li:first-child > a img, .pager li:first-child > span img {
       margin-left: 0;
       margin-right: 13px;
-      margin-left: 0 \9;
-      margin-right: 9px \9; }
+      margin-left: 0 ;
+      margin-right: 9px ; }
   .pager li.pager-center {
     padding: 9px 18px 10px;
     padding-left: 0;
     padding-right: 0;
     display: inline-block;
-    zoom: 1;
+    
     *display: inline; }
   .pager li.previous img, .pager li.next img {
     height: 14px;
     margin: -1px 0 0 13px;
-    margin-left: 9px \9;
+    margin-left: 9px ;
     vertical-align: middle; }
   .pager li > a, .pager li > span {
     background: none;
@@ -1372,7 +1371,7 @@ textarea,
     padding: 15px; }
   .share li {
     padding-top: 11px;
-    *zoom: 1; }
+  }
     .share li:before, .share li:after {
       display: table;
       content: ""; }
@@ -1609,15 +1608,7 @@ input.todo-search-field {
   color: white;
   font-size: 17px;
   margin: 1px 0 3px; }
-
-@media only screen and (-webkit-min-device-pixel-ratio: 2), only screen and (-webkit-min-device-pixel-ratio: 1.5), only screen and (-moz-min-device-pixel-ratio: 2), only screen and (-o-min-device-pixel-ratio: 3 / 2), only screen and (-o-min-device-pixel-ratio: 2 / 1), only screen and (min--moz-device-pixel-ratio: 1.5), only screen and (min-device-pixel-ratio: 1.5), only screen and (min-device-pixel-ratio: 2) {
-  .todo li {
-    background-image: "../images/todo/todo-2x.png"; }
-    .todo li.todo-done {
-      background-image: "../images/todo/done-2x.png"; }
-
-  .todo-search {
-    background-image: "../images/todo/search-2x.png"; } }
+  
 footer {
   background-color: #eceff1;
   color: #bdc1c5;

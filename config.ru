@@ -9,4 +9,4 @@ map "/fever" do
 end
 
 require "./app"
-run Stringer
+run Margaret

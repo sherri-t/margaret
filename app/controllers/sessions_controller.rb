@@ -1,6 +1,6 @@
 require_relative "../commands/users/sign_in_user"
 
-class Stringer < Sinatra::Base
+class Margaret < Sinatra::Base
   get "/login" do
     erb :"sessions/new"
   end
@@ -13,13 +13,13 @@ class Stringer < Sinatra::Base
       redirect_uri = session.delete(:redirect_to) || "/"
       redirect to(redirect_uri)
     else
-      flash.now[:error] = t("sessions.new.flash.wrong_password")
+      flash.now[:error] = "Wrong pass."
       erb :"sessions/new"
     end
   end
 
   get "/logout" do
-    flash[:success] = t("sessions.destroy.flash.logged_out_successfully")
+    flash[:success] = "logged out"
     session[:user_id] = nil
 
     redirect to("/")

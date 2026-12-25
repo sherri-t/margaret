@@ -51,7 +51,7 @@ ru:
       flash:
         passwords_dont_match: Эй, Ваше подтверждение пароля не совпадает с паролем. Попробуйте еще раз.
       subtitle: 'Существует только один пользователь: ВЫ.'
-      title: Stringer это
+      title: margaret это
   flash:
     cookies_required: Ну, это неудобно. Cookies необходимы, чтобы приложение работало корректно.
     js_required: Ну, это неудобно. Javascript необходим, чтобы приложение работало корректно.
@@ -70,7 +70,7 @@ ru:
     import: 
     logout: Выйти
     support: Помощь
-    title: stringer | your rss buddy
+    title: margaret | your rss buddy
   partials:
     action_bar:
       add_feed: Добавить фид канал
@@ -126,7 +126,7 @@ ru:
         wrong_password: Это неправильный пароль. Попробуйте еще раз.
       rss: RSS
       subtitle: Добро пожаловать, друг.
-      title: Stringer использует
+      title: margaret использует
   starred:
     next: Следующий
     of: из
@@ -151,6 +151,6 @@ ru:
     simple: просто
     start: Начать читать
     subtitle: Вот руководство по эксплуатации.
-    title: 'Stringer это '
+    title: 'margaret это '
     your_feeds: ваши фиды
     your_stories: Ваши истории

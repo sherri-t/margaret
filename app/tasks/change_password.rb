@@ -28,7 +28,8 @@ class ChangePassword
 
   def ask_hidden(question)
     @output.print(question)
-    user_input = $stdin.noecho { @input.gets }.chomp
+    # Hide typing only on a real terminal; piped input has no echo to turn off.
+    user_input = ($stdin.tty? ? $stdin.noecho { @input.gets } : @input.gets).chomp
     @output.puts
     user_input
   end

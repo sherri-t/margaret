@@ -1,0 +1,28 @@
+<li class="feed" id="feed-<%= feed.id%>" data-id="<%= feed.id %>">
+  <div class="row-fluid feed-line">
+    <div class="span7 feed-title-container">
+      <p class="feed-title <%= feed.active_record_is_so_dumb!=0 ? "feed-unread" : "" %>">
+        (<%= feed.active_record_is_so_dumb %>)
+        <a href="/feed/<%= feed.id %>">
+          <%= feed.name %>
+        </a>
+        <% if feed.pause %><span class="feed-paused" title="<%= t('feeds.edit.fetch_settings.paused', default: 'Paused') %>"><i class="fas fa-pause"></i> <%= t('feeds.edit.fetch_settings.paused', default: 'Paused') %></span><% end %>
+      </p>
+    </div>
+    <div class="span3 feed-last-updated">
+      <span class="last-updated">Updated at:</span>
+      <span class="last-updated-time">
+        <% if feed.updated_at %>
+          <%= feed.updated_at.strftime("%b %d")%>
+        <% else %>
+          Never
+        <% end %>
+      </span>
+    </div>
+    <div class="span2">
+      <span class="edit-feed">
+        <a class="iconedit" href="<%= "/feeds/#{feed.id}/edit" %>"><i class="far fa-edit"></i></a>
+      </span>
+    </div>
+  </div>
+</li>

@@ -1,0 +1,48 @@
+<div class="row-fluid" id="search-items-action-bar">
+  <div class="pull-left">
+    <span class="sideNote" onclick="openNav(this)" title="Notes">&#9776;</span>
+      <a class="btn" id="open-search" data-nav="searchBar" onclick="openNav(this)" title="Search notes and feeds"><i class="fas fa-search"></i></a>
+    <a class="btn" id="home" href="<%= url('/news') %>" title="Return to stories.">
+    <i class="fas fa-rss"></i>
+    </a>
+  </div>
+
+  <div class="pull-right">
+    <a class="btn btn-primary" id="starred" href="<%= url('/starred') %>" title="Starred stories.">
+      <i class="fas fa-star"></i>
+    </a>
+    <a class="btn btn-primary" id="archive" href="<%= url('/archive') %>" title="Archived.">
+      <i class="fas fa-brain"></i>
+    </a>
+    <a class="btn btn-primary" id="feeds" href="<%= url('/feeds') %>" title="Feeds.">
+      <i class="fas fa-stream"></i>
+    </a>
+    <a class="btn btn-primary" id="add-feed" href="<%= url('/feeds/new') %>" title="Add feed.">
+      <i class="fas fa-atom"></i>
+    </a>
+  </div>
+</div>
+
+<script type="text/javascript">
+  $(document).ready(function() {
+    $("#mark-all").click(function(e) {
+      e.preventDefault();
+
+      $("form#mark-all-as-read").submit();
+    });
+    
+    Mousetrap.bind("r", function() {
+      var refresh = $("a#refresh")[0];
+      if (refresh) refresh.click();
+    });
+
+    Mousetrap.bind("a", function() {
+      var add_feed = $("a#add-feed")[0];
+      if (add_feed) add_feed.click();
+    });
+
+    Mousetrap.bind("shift+a", function() {
+      $("form#mark-all-as-read").submit();
+    });
+  });
+</script>

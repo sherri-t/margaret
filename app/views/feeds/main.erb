@@ -1,0 +1,23 @@
+<div id="action-bar">
+  <%= render_partial :feed_action_bar %>
+</div>
+
+<% unless @feeds.empty? %>
+<div id="feeds-container">
+  <ul id="feed-list">
+    <% @feeds.each do |feed| %>
+      <%= render_partial :feed_main, { feed: feed } %>
+    <% end %>
+  </ul>
+</div>
+<% else %>
+  <div id="add-some-feeds">
+    <p><a href="/feeds/new">Add some feeds.</a></p>
+  </div>
+<% end %>
+
+<script type="text/javascript">
+  $(document).ready(function () {
+    $(".status").tooltip();
+  });
+</script>

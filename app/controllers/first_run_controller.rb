@@ -5,7 +5,7 @@ require_relative "../repositories/user_repository"
 require_relative "../repositories/story_repository"
 require_relative "../tasks/fetch_feeds"
 
-class Stringer < Sinatra::Base
+class Margaret < Sinatra::Base
   namespace "/setup" do
     before do
       redirect to("/news") if UserRepository.setup_complete?
@@ -20,19 +20,11 @@ class Stringer < Sinatra::Base
         flash.now[:error] = t("first_run.password.flash.passwords_dont_match")
         erb :"first_run/password"
       else
-        user = CreateUser.new.create(params[:password])
+        user = CompleteSetup.complete(CreateUser.new.create(params[:password]))
         session[:user_id] = user.id
 
         redirect to("/feeds/import")
       end
-    end
-
-    get "/tutorial" do
-      FetchFeeds.enqueue(Feed.all)
-      CompleteSetup.complete(current_user)
-
-      @sample_stories = StoryRepository.samples
-      erb :tutorial
     end
   end
 

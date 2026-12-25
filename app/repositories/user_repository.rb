@@ -8,7 +8,9 @@ class UserRepository
   end
 
   def self.setup_complete?
+
     User.any? && User.first.setup_complete?
+
   end
 
   def self.save(user)

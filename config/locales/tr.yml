@@ -51,7 +51,7 @@ tr:
       flash:
         passwords_dont_match: Sifrelerin tekrari farkli. Tekrardan dene.
       subtitle: 'Sadece bir kullanici var: Sen!'
-      title: Stringer is
+      title: margaret is
   flash:
     cookies_required: Aaa, garip!. Uygulamanin duzgun calismasi icin Cookies gerekli.
     js_required: Aaa, garip. Uygulamanin duzgun calismasi icin Javascript gerekli.
@@ -70,7 +70,7 @@ tr:
     import: 
     logout: Cikis Yap
     support: Destekle
-    title: stringer | rss kankan
+    title: margaret | rss kankan
   partials:
     action_bar:
       add_feed: Besleme Ekle
@@ -126,7 +126,7 @@ tr:
         wrong_password: Sifre yanlis. Tekrar deneyiniz.
       rss: RSS
       subtitle: Tekrar hosgeldin, dostum.
-      title: Stringer diyoki
+      title: margaret diyoki
   starred:
     next: 
     of: 
@@ -151,6 +151,6 @@ tr:
     simple: basit
     start: Okumaya basla
     subtitle: Iste kullanma klavuzu.
-    title: 'Stringer '
+    title: 'margaret '
     your_feeds: beslemeleriniz
     your_stories: hikayeleriniz

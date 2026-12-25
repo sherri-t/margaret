@@ -1,4 +1,4 @@
-class Stringer < Sinatra::Base
+class Margaret < Sinatra::Base
   def self.test_path(*chunks)
     File.expand_path(File.join("..", *chunks), __FILE__)
   end

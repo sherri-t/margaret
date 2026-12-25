@@ -9,7 +9,7 @@
           <%= story.source %>
         </p>
       </div>
-      <div class="span9">
+      <div class="span9 storyexpand">
         <p class="story-details">
           <span class="story-title">
             <%= story.headline %>
@@ -21,7 +21,6 @@
       </div>
     </div>
 
-
     <div class="story-body-container" class="row-fluid" style="display: none;">
       <div class="story-body">
         <h1><a href="<%=story.permalink %>"><%= story.title %></a></h1>
@@ -30,15 +29,15 @@
       <div class="row-fluid story-actions-container">
         <div class="pull-left">
           <span class="story-published">
-            <%= I18n.l(story.published) %>
+          <%= story.published.strftime("%B %e, %Y")%>
           </span>
         </div>
         <div class="pull-right story-actions">
           <a class="story-keep-unread" href="#">
-            <i class="icon-check"></i> Keep unread
+            <i class="fas fa-book-open"></i> Keep unread
           </a>
           <a class="story-permalink" href="<%= story.permalink %>">
-            <i class="icon-external-link"></i>
+            <i class="fas fa-space-shuttle"></i>
           </a>
         </div>
       </div>

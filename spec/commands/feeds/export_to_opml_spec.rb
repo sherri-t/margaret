@@ -30,7 +30,7 @@ describe ExportToOpml do
       result = ExportToOpml.new(feeds).to_xml
 
       title = Nokogiri.XML(result).xpath("//head//title").first
-      expect(title.content).to eq "Feeds from Stringer"
+      expect(title.content).to eq "Feeds from margaret"
     end
   end
 end

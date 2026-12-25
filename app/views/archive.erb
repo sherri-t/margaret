@@ -8,19 +8,20 @@
   <div id="stories">
     <ul id="story-list">
     </ul>
+    <%= render_partial :story_modals %>
   </div>
 
   <div id="pagination">
   <% if @read_stories.previous_page %>
-    <a id="prev_page" href="?page=<%= @read_stories.previous_page %>"><%= t('archive.previous') %></a>
+    <a id="prev_page" href="?page=<%= @read_stories.previous_page %>">Previous</a>
   <% end %>
 
   <% if @read_stories.total_pages > 1 %>
-    <%= @read_stories.current_page %> <%= t('archive.of') %> <%= @read_stories.total_pages %>
+    <%= @read_stories.current_page %> of<%= @read_stories.total_pages %>
   <% end %>
 
   <% if @read_stories.next_page %>
-    <a id="next_page" href="?page=<%= @read_stories.next_page %>"><%= t('archive.next') %></a>
+    <a id="next_page" href="?page=<%= @read_stories.next_page %>">Next</a>
   <% end %>
   </div>
 
@@ -47,6 +48,6 @@
   </script>
 <% else %>
   <div id="sorry">
-    <p><%= t('archive.sorry') %></p>
+    <p>Sorry, nothing to show here. Add some feeds and read the entries, something will eventually show up here.</p>
   </div>
 <% end %>

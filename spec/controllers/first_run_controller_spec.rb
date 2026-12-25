@@ -36,37 +36,14 @@ describe "FirstRunController" do
       end
 
       it "accepts confirmed passwords and redirects to next step" do
-        expect_any_instance_of(CreateUser).to receive(:create).with("foo").and_return(double(id: 1))
+        user = double(id: 1)
+        expect_any_instance_of(CreateUser).to receive(:create).with("foo").and_return(user)
+        expect(CompleteSetup).to receive(:complete).with(user).and_return(user)
 
         post "/setup/password", password: "foo", password_confirmation: "foo"
 
         expect(last_response.status).to be 302
         expect(URI.parse(last_response.location).path).to eq "/feeds/import"
-      end
-    end
-
-    describe "GET /setup/tutorial" do
-      let(:user) { double }
-      let(:feeds) { [double, double] }
-
-      before do
-        allow(UserRepository).to receive(:fetch).and_return(user)
-        allow(Feed).to receive(:all).and_return(feeds)
-      end
-
-      it "displays the tutorial and completes setup" do
-        expect(CompleteSetup).to receive(:complete).with(user).once
-        expect(FetchFeeds).to receive(:enqueue).with(feeds).once
-
-        get "/setup/tutorial"
-
-        page = last_response.body
-        expect(page).to have_tag("#mark-all-instruction")
-        expect(page).to have_tag("#refresh-instruction")
-        expect(page).to have_tag("#feeds-instruction")
-        expect(page).to have_tag("#add-feed-instruction")
-        expect(page).to have_tag("#story-instruction")
-        expect(page).to have_tag("#start")
       end
     end
   end
@@ -82,10 +59,6 @@ describe "FirstRunController" do
       expect(URI.parse(last_response.location).path).to eq "/news"
 
       get "/setup/password"
-      expect(last_response.status).to be 302
-      expect(URI.parse(last_response.location).path).to eq "/news"
-
-      get "/setup/tutorial"
       expect(last_response.status).to be 302
       expect(URI.parse(last_response.location).path).to eq "/news"
     end

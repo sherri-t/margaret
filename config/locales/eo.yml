@@ -51,7 +51,7 @@ eo:
       flash:
         passwords_dont_match: He, vian pasvorta konfirmacio ne kongruis. Reprovu.
       subtitle: 'Estas unu uzanto: vi.'
-      title: Stringer estas
+      title: margaret estas
   flash:
     cookies_required: Nu, mallerteco. Kuketoj estas postulita por funkcii dece.
     js_required: Nu, mallerteco. JavaScript estas postulita por funkcii dece.
@@ -70,7 +70,7 @@ eo:
     import: Importi
     logout: Elsaluti
     support: Subteno
-    title: stringer | via RSS amiko
+    title: margaret | via RSS amiko
   partials:
     action_bar:
       add_feed: Aldoni fluo
@@ -126,7 +126,7 @@ eo:
         wrong_password: Malĝusta pasvorto. Reprovu.
       rss: RSS
       subtitle: Bonrevenon, amiko.
-      title: Stringer parolas
+      title: margaret parolas
   starred:
     next: Sekva
     of: de
@@ -151,6 +151,6 @@ eo:
     simple: simpla
     start: Komencu legado!
     subtitle: Tiu estas la instrukcia manlibro.
-    title: Stringer estas
+    title: margaret estas
     your_feeds: viaj fluoj
     your_stories: viaj rakontoj

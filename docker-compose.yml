@@ -1,23 +1,30 @@
-version: '2'
+# Set POSTGRES_PASSWORD and SECRET_TOKEN in your shell or in a .env file next
+# to this one before running `docker compose up -d --build`.
 services:
   postgres:
-    image: postgres:9.5-alpine
+    image: postgres:16-alpine
     restart: always
     volumes:
-      - ~/stringer:/var/lib/postgresql/data
+      - margaret-data:/var/lib/postgresql/data
     environment:
-      - POSTGRES_PASSWORD=super_secret_password
-      - POSTGRES_USER=db_user
-      - POSTGRES_DB=stringer
+      - POSTGRES_USER=margaret
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
+      - POSTGRES_DB=margaret
 
   web:
-    image: mdswanson/stringer
+    build: .
     depends_on:
       - postgres
     restart: always
     ports:
-      - 80:8080
+      - "8080:8080"
     environment:
-      - SECRET_TOKEN=YOUR_SECRET_TOKEN
       - PORT=8080
-      - DATABASE_URL=postgres://db_user:super_secret_password@postgres:5432/stringer
+      - SECRET_TOKEN=${SECRET_TOKEN:?set SECRET_TOKEN}
+      - DATABASE_URL=postgres://margaret:${POSTGRES_PASSWORD}@postgres:5432/margaret
+      - FETCH_INTERVAL_MINUTES=5
+      # Uncomment to delete read, unstarred stories older than 30 days, daily.
+      # - CLEANUP_INTERVAL_HOURS=24
+
+volumes:
+  margaret-data:

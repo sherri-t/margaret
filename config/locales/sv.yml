@@ -51,7 +51,7 @@ sv:
       flash:
         passwords_dont_match: Din bekräftelse matchade inte. Försök igen.
       subtitle: 'Det finns bara en användare: du.'
-      title: Stringer är
+      title: margaret är
   flash:
     cookies_required: Jaha, det här var tråkigt. Cookies behövs för att appen ska fungera.
     js_required: Jaha, det här var tråkigt. Javascript behövs för att appen ska fungera.
@@ -70,7 +70,7 @@ sv:
     import: Importera
     logout: Logga ut
     support: Hjälp
-    title: stringer | din rss-polare
+    title: margaret | din rss-polare
   partials:
     action_bar:
       add_feed: Lägg till en feed
@@ -126,7 +126,7 @@ sv:
         wrong_password: Det där är fel lösenord. Försök igen.
       rss: RSS
       subtitle: Välkommen tillbaka, kompis.
-      title: Stringer pratar
+      title: margaret pratar
   starred:
     next: Nästa
     of: av
@@ -151,6 +151,6 @@ sv:
     simple: enkelt
     start: Börja läsa
     subtitle: Här är manualen.
-    title: 'Stringer är '
+    title: 'margaret är '
     your_feeds: dina feeds
     your_stories: dina berättelser

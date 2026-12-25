@@ -13,6 +13,16 @@ describe "SessionsController" do
     end
   end
 
+  describe "GET /login without a password" do
+    it "never signs anyone in" do
+      expect(SignInUser).not_to receive(:sign_in)
+
+      get "/login"
+
+      expect(session[:user_id]).to be_nil
+    end
+  end
+
   describe "POST /login" do
     it "denies access when password is incorrect" do
       allow(SignInUser).to receive(:sign_in).and_return(nil)

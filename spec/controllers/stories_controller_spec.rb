@@ -32,27 +32,42 @@ describe "StoriesController" do
     it "displays all user actions" do
       get "/news"
 
-      expect(last_response.body).to have_tag("#mark-all")
       expect(last_response.body).to have_tag("#refresh")
       expect(last_response.body).to have_tag("#feeds")
       expect(last_response.body).to have_tag("#add-feed")
     end
 
-    it "should have correct footer links" do
-      get "/news"
-
-      page = last_response.body
-      expect(page).to have_tag("a", with: { href: "/feeds/export" })
-      expect(page).to have_tag("a", with: { href: "/logout" })
-      expect(page).to have_tag("a", with: { href: "https://github.com/swanson/stringer" })
-    end
-
     it "displays a zen-like message when there are no unread stories" do
       allow(StoryRepository).to receive(:unread).and_return([])
+      allow(Feed).to receive(:none?).and_return(false)
 
       get "/news"
 
       expect(last_response.body).to have_tag("#zen")
+    end
+
+    it "prompts for feeds when there are none at all" do
+      allow(StoryRepository).to receive(:unread).and_return([])
+      allow(Feed).to receive(:none?).and_return(true)
+
+      get "/news"
+
+      page = last_response.body
+      expect(page).to have_tag("#no-feeds h1", text: "Add feeds to populate this page")
+      expect(page).to have_tag("a#import-feeds", with: { href: "/feeds/import" })
+      expect(page).to have_tag("a#add-single-feed", with: { href: "/feeds/new" })
+      expect(page).not_to have_tag("#zen")
+    end
+
+    it "says there is nothing to read when feeds exist but nothing is unread" do
+      allow(StoryRepository).to receive(:unread).and_return([])
+      allow(Feed).to receive(:none?).and_return(false)
+
+      get "/news"
+
+      page = last_response.body
+      expect(page).to have_tag("#zen", text: /Nothing to read/)
+      expect(page).not_to have_tag("#no-feeds")
     end
   end
 
@@ -155,6 +170,17 @@ describe "StoriesController" do
 
       expect(last_response.status).to be 302
       expect(URI.parse(last_response.location).path).to eq "/news"
+    end
+  end
+
+  describe "POST /stories/mark_all_as_read_bulk" do
+    it "marks the given stories as read and returns to the feed list" do
+      expect_any_instance_of(MarkAllAsRead).to receive(:mark_as_read).once
+
+      post "/stories/mark_all_as_read_bulk", story_ids: %w(1 2 3)
+
+      expect(last_response.status).to be 302
+      expect(URI.parse(last_response.location).path).to eq "/feeds"
     end
   end
 

@@ -70,4 +70,16 @@ describe FeedRepository do
       expect(result).to eq feed
     end
   end
+
+  describe ".get_domains" do
+    it "returns the known domains keyed by name" do
+      domain = Domain.create!(domain: "https://example.com", ssl: true, http: true)
+
+      expect(FeedRepository.get_domains).to eq("https://example.com" => [domain.attributes])
+    end
+
+    it "is empty when no domains have been seen" do
+      expect(FeedRepository.get_domains).to eq({})
+    end
+  end
 end

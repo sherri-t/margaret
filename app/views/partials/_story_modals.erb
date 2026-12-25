@@ -1,0 +1,28 @@
+<%# Note and category pop-ups used by every page that lists stories. The story
+    script expects these elements to exist wherever a story can be opened. %>
+	<div class="note-modal modals" id="note-modal" style="display:none;">
+		<div class="note-modal-body" id="note-modal-body">
+        <div class="note-modal-content">
+           <span class="note-close-btn" id="note-modal-close">&times;</span>
+            <i class="fas fa-pen-nib" id="note-modal-edit"></i>
+            <p id="note-modal-existing"></p>
+            <div class="note-modal-edit-content" id="note-modal-edit-content" style="display:none;">
+              <textarea id="note-modal-new" style="width:100%"></textarea>
+                  <i class="fas fa-pen-fancy" id="note-modal-submit-content"></i>
+                  <i class="fas fa-bomb" id="note-modal-delete-content" style="float:right;"></i>
+            </div>
+        </div>
+		</div>
+	</div>
+  <div class="categories-modal modals freemodals" id="category-modal" style="display:none;">
+    <div class="categories-content">
+
+      <ul class="categorieslist" id="categoriesUL">
+      <li class="categorieslistitem">      
+        <i class="fas fa-pen-fancy" id="categories-modal-submit-content"></i>
+        <input class="categorieslistitem" type="text" id="newCategoryInput" placeholder="category">
+        <span class="categories-close-btn categorieslistitem" id="categories-modal-close">&times;</span>
+        </li>
+      </ul>
+    </div>
+  </div>

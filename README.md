@@ -1,133 +1,174 @@
-# Stringer
+# margaret
 
-[![Build Status](https://api.travis-ci.org/swanson/stringer.svg?style=flat)](https://travis-ci.org/swanson/stringer)
-[![Code Climate](https://codeclimate.com/github/swanson/stringer.svg?style=flat)](https://codeclimate.com/github/swanson/stringer)
-[![Coverage Status](https://coveralls.io/repos/swanson/stringer/badge.svg?style=flat)](https://coveralls.io/r/swanson/stringer)
+This is a personal fork of [Stringer](https://github.com/stringer-rss/stringer), the self-hosted, anti-social RSS reader.
 
-### A self-hosted, anti-social RSS reader.
+It was a COVID/lockdown era project, and I ran it for a few years on a home server. There are many modifications to make it work -exactly- how I preferred things to be. I figured if I'm going to rage-create a Google Reader alternative, I might as well make it exactly how I like it.  So it's as customized of a project as you're going to get. 
 
-Stringer has no external dependencies, no social recommendations/sharing, and no fancy machine learning algorithms.
+Customizations include workflows that dedupe feed entries, tagging, a *very* simple search feature, and the ability to add notes both to a specific post and in a sidebar (you know how you get ideas and drop it on a sticky note on your desktop (virtual or physical) and then forget about it...this was meant to contain that mess in its own sandbox.)
 
-But it does have keyboard shortcuts and was made with love!
+We were already at home by virtue of the lockdown, so no option but to go big, which is why you'll see features that don't make sense for the average blog feed. I eventually expanded the tool to import scholarly articles from academic journal feeds, which often cross publish to multiple different channels. That's where the bulk management and title dedupe came in really handy. 
 
-![](screenshots/instructions.png)
-![](screenshots/stories.png)
-![](screenshots/feed.png)
+It is a hobby project. It works for one person on a home network and has not been hardened beyond that.
 
-## Installation
+Who is "Margaret"?
+She's coming for you: https://xkcd.com/1544/
 
-Stringer is a Ruby (2.3.0+) app based on Sinatra, ActiveRecord, PostgreSQL, Backbone.js and DelayedJob.
 
-[![Deploy to Heroku](https://cdn.herokuapp.com/deploy/button.svg)](https://heroku.com/deploy)
+## What is different from the original Stringer (circa 2021)
 
-Stringer will run just fine on the Heroku free plan.
+- **Cross post de-duplication.** Each story title is hashed on import. When a second feed carries a story with the same title, it is folded into the first one, which records the extra feed, link and categories.
+- **Notes and tags on stories.** Each story can carry a free-text note, tags and the categories supplied by its feed.
+- **Side notes.** A notepad in the side bar for jotting things down while reading, optionally linked to the stories that prompted them.
+- **Search.** Search story titles from a panel in the side bar.
+- **Per-feed fetch settings.** Each feed's edit page can pause it, set a minimum number of minutes between fetches for smaller hosts, and switch permalink or entry-id de-duplication off. Paused feeds are skipped by every fetch route and marked in the feed list. The same page has the button to delete a feed and its stories.
+- **Bulk mark as read.** Stories cleared in bulk are flagged separately from ones that were actually opened.
+- **Wider import window.** A newly added feed imports up to a year of back stories; later fetches look back 100 days.
+- **RDF feed support**, for the older feeds that still publish it.
 
-Instructions are provided for deploying to [Heroku manually](/docs/Heroku.md), to any Ruby 
-compatible [Linux-based VPS](/docs/VPS.md), to [Docker](docs/docker.md) and to [OpenShift](/docs/OpenShift.md).
+Everything else (the reading views, keyboard shortcuts, OPML import and export, the Fever API clone) is upstream Stringer.
 
-## Niceties
+## Screenshots
 
-### Keyboard Shortcuts
+Click any image to open it at full size.
 
-You can access the keyboard shortcuts when using the app by hitting `?`.
+### Unread stories and navigation
 
-![](screenshots/keyboard_shortcuts.png)
+![Unread stories and navigation](screenshots/News%20and%20Navigation.png)
 
-### Using your own domain with Heroku
+### A single feed
 
-You can run Stringer at `http://reader.yourdomain.com` using a CNAME.
+![A single feed](screenshots/Single%20Feed%20View.png)
 
-If you are on Heroku:
+### Story tools
 
+![Story tools](screenshots/Post%20Tools.png)
+
+### Side notes and search
+
+![Side notes and search](screenshots/Notes%20and%20Simple%20Search.png)
+
+### Feed list
+
+![Feed list](screenshots/Feed%20List%20View.png)
+
+### Feed settings
+
+![Feed settings](screenshots/Manage%20Feed.png)
+
+## Requirements
+
+- Ruby 3.2.2
+- PostgreSQL
+- Bundler
+
+*PostgreSQL is required. Unlike upstream, SQLite is not supported, because tags, categories and cross-post links are stored in array columns and search uses `pg_search`.
+
+## Setup
+
+Configuration comes from environment variables. [.env.example](.env.example) lists them; the app does not load a `.env` file itself, so export them in your shell or process manager.
+
+```sh
+export DATABASE_URL=postgres://USER:PASSWORD@localhost:5432/margaret
+export SECRET_TOKEN=$(ruby -rsecurerandom -e 'puts SecureRandom.hex(32)')
+
+bundle install
+bundle exec rake db:migrate
+bundle exec rackup -p 9393
 ```
-heroku domains:add reader.yourdomain.com
-```
 
-Go to your registrar and add a CNAME:
-```
-Record: CNAME
-Name: reader
-Target: your-heroku-instance.herokuapp.com
-```
+Open `http://localhost:9393`. The first visit asks you to choose a password; after that you can add feeds or import an OPML file.
 
-Wait a few minutes for changes to propagate.
+### Fetching feeds
+
+Feeds are fetched by rake tasks, which you can run by hand or from cron:
+
+| Task | What it does |
+|---|---|
+| `rake fetch_feeds` | Fetch every feed now |
+| `rake lazy_fetch` | Queue a fetch of every feed as background jobs |
+| `rake work_jobs` | Work the background job queue |
+| `rake fetch_feed[ID]` | Fetch a single feed |
+| `rake cleanup_old_stories[DAYS]` | Delete read, unstarred stories older than `DAYS` (default 30) |
+| `rake change_password` | Change the login password |
 
 ### Fever API
 
-Stringer implements a clone of [Fever's API](http://www.feedafever.com/api) so it can be used with any mobile client that supports Fever.
-
-![image](https://f.cloud.github.com/assets/56947/546236/68456536-c288-11e2-834b-9043dc75a087.png)
-
-Use the following settings:
+The Fever API clone from Stringer is still there, so mobile clients compatible with Fever can connect:
 
 ```
-Server: {path-to-stringer}/fever (e.g. http://reader.example.com/fever)
-
-Email: stringer (case-sensitive)
-Password: {your-stringer-password}
+Server:   http://your-host/fever
+Email:    stringer
+Password: your password
 ```
 
-If you have previously setup Stringer, you will need to migrate your database and run `rake change_password` for the API key to be setup properly.
+The login name is still `stringer`. It is part of how the API key is derived, so renaming it would invalidate existing keys.
 
-### Translations
+### Keyboard shortcuts
 
-Stringer has been translated to [several other languages](config/locales). Your language can be set with the `LOCALE` environment variable.
-
-To set your locale on Heroku, run `heroku config:set LOCALE=en`.
-
-If you would like to translate Stringer to your preferred language, please use [LocaleApp](http://www.localeapp.com/projects/4637).
-
-### Clean up old read stories on Heroku
-
-If you are on the Heroku free plan, there is a 10k row limit so you will
-eventually run out of space.
-
-You can clean up old stories by running: `rake cleanup_old_stories`
-
-By default, this removes read stories that are more than 30 days old (that
-are not starred). You can either run this manually or add it as a scheduled
-task.
+Press `?` in the app for the full list. The main ones are `j`/`k` for next and previous story, `o` to open, `m` to toggle read, `s` to star, and `shift`+`a` to mark everything as read.
 
 ## Development
 
-Run the Ruby tests with `rspec`.
-
-Run the Javascript tests with `rake test_js` and then open a browser to `http://localhost:4567/test`.
-
-### Getting Started
-
-To get started using Stringer for development you first need to install `foreman`.
-
-    gem install foreman
-
-Then run the following commands.
+The specs need a Postgres database of their own:
 
 ```sh
-bundle install
-rake db:migrate
-foreman start
+export TEST_DATABASE_URL=postgres://USER:PASSWORD@localhost:5432/margaret_test
+bundle exec rspec
 ```
 
-The application will be running on port `5000`.
+`bundle exec racksh` opens a console with the app loaded.
 
-You can launch an interactive console (a la `rails c`) using `racksh`.
+The specs also run on every push through GitHub Actions ([ci.yml](.github/workflows/ci.yml)), which builds the Docker image as well.
 
-## Acknowledgments
+## Deployment
 
-Most of the heavy-lifting is done by [`feedjira`](https://github.com/feedjira/feedjira) and [`feedbag`](https://github.com/dwillis/feedbag).
+In production the app runs under `unicorn` with `RACK_ENV=production`, which also compresses the CSS and JavaScript.
 
-General sexiness courtesy of [`Twitter Bootstrap`](http://twitter.github.io/bootstrap/) and [`Flat UI`](http://designmodo.github.io/Flat-UI/).
+- **Docker:** [docs/docker.md](docs/docker.md). `docker compose up -d --build` starts the app, a Postgres database and a feed fetcher.
+- **A Linux server:** [docs/VPS.md](docs/VPS.md).
+- **Heroku:** [docs/Heroku.md](docs/Heroku.md).
 
-ReenieBeanie Font Copyright &copy; 2010 Typeco (james@typeco.com). Licensed under [SIL Open Font License, 1.1](http://scripts.sil.org/OFL).
+## Roadmap
 
-Lato Font Copyright &copy; 2010-2011 by tyPoland Lukasz Dziedzic (team@latofonts.com). Licensed under [SIL Open Font License, 1.1](http://scripts.sil.org/OFL).
+Things I meant to get to, roughly in the order that mattered to me at the time:
 
-## Contact
+**Reading**
 
-If you have a question, feature idea, or are running into problems, our preferred method of contact is to open an issue on GitHub. This allows multiple people to weigh in, and we can keep everything in one place. Thanks!
+- [ ] A reading list, separate from starred, which was intended to mean: "read this properly tonight", and not just "keep this, it's interesting"
+- [ ] Sort order that puts unread stories first by date, with read ones at the bottom
+- [ ] Open stories inline, in the page
+- [ ] Related articles
+- [ ] Hide very old stories from the lists without deleting them, except where they have notes
+- [ ] Filter out stories by language
+- [ ] Rank stories by likely interest, learned from reading patterns
 
-## Maintainers
+**Notes, tags and search**
 
-Matt Swanson, [mdswanson.com](http://mdswanson.com), [@_swanson](http://twitter.com/_swanson)
+- [ ] Edit existing notes
+- [ ] Search by category and tag, and in story bodies
+- [ ] Normalise categories to lower case on import
 
-Victor Koronen, [victor.koronen.se](http://victor.koronen.se/), [@victorkoronen](https://twitter.com/victorkoronen)
+**Feeds and de-duplication**
+
+- [ ] Treat a cross-posted story as one entity drawn from the first feed that logged it, with references to the others
+- [ ] Show cross-post links on the story page
+- [ ] Feed groups
+- [ ] Fetch updates without needing a logged-in session
+
+**Housekeeping**
+
+- [ ] Automated database backups
+- [ ] A layout that works on an iPad
+- [ ] Move off Bootstrap 2 and Underscore 1.4, which are both long out of date
+
+## Credits
+
+margaret is built on [Stringer](https://github.com/stringer-rss/stringer) by Matt Swanson, Victor Koronen and its contributors. The feed handling is [`feedjira`](https://github.com/feedjira/feedjira) and [`feedbag`](https://github.com/dwillis/feedbag); the interface is [Bootstrap](https://getbootstrap.com) and [Flat UI](http://designmodo.github.io/Flat-UI/).
+
+- **Icons in the interface:** [Font Awesome Free](https://fontawesome.com) 5.15.2. Icons CC BY 4.0, fonts SIL OFL 1.1, code MIT.
+- **Icons in `app/assets/fonts`:** from [the Noun Project](https://thenounproject.com), CC BY 3.0, by Three Six Five, Darrin Loeliger, Liliane Lass Erbe, Hea Poh Lin, Gacem Tachfin, Gamma Designs, Vectors Point, DinosoftLab, mikicon, suhyeon Jung and Heztasia. [CREDITS.md](app/assets/fonts/CREDITS.md) lists which icon is whose.
+- **Lato font:** Copyright &copy; 2010-2011 tyPoland Lukasz Dziedzic. [SIL Open Font License 1.1](http://scripts.sil.org/OFL).
+
+## License
+
+MIT, the same as Stringer. See [LICENSE](LICENSE).

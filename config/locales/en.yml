@@ -3,7 +3,7 @@ en:
     next: Next
     of: of
     previous: Previous
-    sorry: Sorry, you haven't read any stories yet!
+    sorry: No starred stories!
   date:
     abbr_month_names:
     - 
@@ -26,9 +26,9 @@ en:
         feed_url: Feed URL
         submit: Add
       flash:
-        added_successfully: We've added your new feed. Check back in a bit.
-        already_subscribed_error: You are already subscribed to this feed...
-        feed_not_found_error: We couldn't find that feed. Try again.
+        added_successfully: New feed has been added.
+        already_subscribed_error: You are already subscribed to this feed.
+        feed_not_found_error: Couldn't find that feed.
       title: Need new stories?
     edit:
       fields:
@@ -36,11 +36,23 @@ en:
         feed_url: Feed URL
         group: Group
         submit: Save
+        delete: Delete feed
+      delete_confirm: Delete this feed and all of its stories?
+      delete_failed: The feed could not be deleted.
+      fetch_settings:
+        title: Fetching
+        pause: Pause this feed
+        paused: Paused
+        frequency_before: Fetch at most every
+        frequency_after: minutes
+        frequency_hint: Leave blank to fetch whenever feeds are updated.
+        dedupe_permalink: De-duplicate by story link
+        dedupe_entryid: De-duplicate by entry id
       flash:
-        updated_successfully: Updated the feed for ya'!
+        updated_successfully: Feeds updated.
     index:
       add: add
-      add_some_feeds: Hey, you should %{add} some feeds.
+      add_some_feeds: Add some feeds.
   first_run:
     password:
       anti_social: anti-social
@@ -50,28 +62,31 @@ en:
         password: Password
         password_confirmation: Confirm
       flash:
-        passwords_dont_match: Hey, your password confirmation didn't match. Try again.
+        passwords_dont_match: Password didn't match.
       subtitle: 'There is only one user: you.'
-      title: Stringer is
+      title: Margaret is
   flash:
     cookies_required: Well, this is awkward. Cookies are required for the app to work properly.
     js_required: Well, this is awkward. Javascript is required for the app to work properly.
   import:
-    description: '%{link} your feeds from Google Reader and import them.'
+    description: 'your feeds from Google Reader and import them.'
+    empty_title: Add feeds to populate this page
+    hint: Import an OPML file from another reader, or add a single feed by its address.
+    add_feed: Add a feed
     export: Export
     fields:
       import: Import
       not_now: Not now
-    subtitle: Let's setup your feeds.
+    subtitle: Setup your feeds.
     title: Welcome aboard.
   layout:
-    back_to_work: Get back to work, slacker!
+    back_to_work: Nothing to read.
     export: Export
     hey: Hey!
     import: Import
     logout: Logout
     support: Support
-    title: stringer | your rss buddy
+    title: margaret
   partials:
     action_bar:
       add_feed: Add a feed
@@ -83,7 +98,8 @@ en:
     feed:
       last_fetched:
         never: Never
-      last_updated: Last updated at
+      last_updated: 'Last updated at:'
+      feed.updated_at: 'Updated at:'
       status_bubble:
         green: Success!
         red: Error parsing (and it ain't never worked before, either)
@@ -127,12 +143,12 @@ en:
         wrong_password: That's the wrong password. Try again.
       rss: RSS
       subtitle: Welcome back, friend.
-      title: Stringer speaks
+      title: Margaret speaks
   starred:
     next: Next
     of: of
     previous: Previous
-    sorry: Sorry, you haven't starred any stories yet!
+    sorry: Nothing starred yet.
   stories:
     keep_unread: Keep unread
   time:
@@ -152,6 +168,6 @@ en:
     simple: simple
     start: Start Reading
     subtitle: Here's the instruction manual.
-    title: 'Stringer is '
+    title: 'Margaret is '
     your_feeds: your feeds
     your_stories: your stories

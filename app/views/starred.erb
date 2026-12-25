@@ -8,19 +8,20 @@
   <div id="stories">
     <ul id="story-list">
     </ul>
+    <%= render_partial :story_modals %>
   </div>
 
   <div id="pagination">
   <% if @starred_stories.previous_page %>
-    <a id="prev_page" href="?page=<%= @starred_stories.previous_page %>"><%= t('starred.previous') %></a>
+    <a id="prev_page" href="?page=<%= @starred_stories.previous_page %>">Previous</a>
   <% end %>
 
   <% if @starred_stories.total_pages > 1 %>
-    <%= @starred_stories.current_page %> <%= t('starred.of') %> <%= @starred_stories.total_pages %>
+    <%= @starred_stories.current_page %> of<%= @starred_stories.total_pages %>
   <% end %>
 
   <% if @starred_stories.next_page %>
-    <a id="next_page" href="?page=<%= @starred_stories.next_page %>"><%= t('starred.next') %></a>
+    <a id="next_page" href="?page=<%= @starred_stories.next_page %>">Next</a>
   <% end %>
   </div>
 
@@ -48,6 +49,6 @@
 
 <% else %>
   <div id="sorry">
-    <p><%= t('starred.sorry') %></p>
+    <p>Nothing to show here. Once you mark a post with a star it will show up here.</p>
   </div>
 <% end %>

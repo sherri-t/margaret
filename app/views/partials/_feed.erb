@@ -1,23 +1,21 @@
 <li class="feed" id="feed-<%= feed.id%>" data-id="<%= feed.id %>">
   <div class="row-fluid feed-line">
     <div class="span7 feed-title-container">
-      <p class="feed-title <%= feed.unread_stories.any? ? "feed-unread" : "" %>">
-        <i class="icon-circle status <%= feed.status_bubble %>" data-toggle="tooltip" title="<%= t("partials.feed.status_bubble.#{feed.status_bubble}") if feed.status_bubble %>" data-placement="left"></i>
+      <p class="feed-title <%= feed.active_record_is_so_dumb != 0 ? "feed-unread" : "" %>">
         <a href="/feed/<%= feed.id %>">
-          <% if feed.unread_stories.any? %>
-            (<%= feed.unread_stories.count %>)
-          <% end %>
+            (<%= feed.active_record_is_so_dumb %>)
           <%= feed.name %>
         </a>
+        <% if feed.pause %><span class="feed-paused" title="<%= t('feeds.edit.fetch_settings.paused', default: 'Paused') %>"><i class="fas fa-pause"></i> <%= t('feeds.edit.fetch_settings.paused', default: 'Paused') %></span><% end %>
       </p>
     </div>
     <div class="span3 feed-last-updated">
-      <span class="last-updated"><%= t('partials.feed.last_updated') %></span>
+      <span class="last-updated">Updated at:</span>
       <span class="last-updated-time">
-        <% if feed.last_fetched %>
-          <%= I18n.l(feed.last_fetched) %>
+        <% if feed.updated_at %>
+          <%= feed.updated_at.strftime("%b %d")%>
         <% else %>
-          <%= t("partials.feed.last_fetched.never") %>
+          Never
         <% end %>
       </span>
     </div>
@@ -26,10 +24,10 @@
         <a class="icon-external-link" href="<%= feed.url %>"></a>
       </span>
       <span class="edit-feed">
-        <a class="icon-edit" href="<%= "/feeds/#{feed.id}/edit" %>"></a>
+        <a class="iconedit" href="<%= "/feeds/#{feed.id}/edit" %>"></a>
       </span>
       <span class="remove-feed">
-        <a class="icon-remove"></a>
+        <i class="fas fa-bomb"></i>
       </span>
     </div>
   </div>

@@ -51,7 +51,7 @@ de:
       flash:
         passwords_dont_match: Hey, deine Passwortbestätigung stimmte nicht überein. Probiere es noch einmal.
       subtitle: 'Es gibt nur einen Benutzer: Dich.'
-      title: Stringer ist
+      title: margaret ist
   flash:
     cookies_required: Das ist jetzt peinlich. Die App benötigt Cookies um richtig zu funktionieren.
     js_required: Das ist jetzt peinlich. Die App benötigt JavaScript um richtig zu funktionieren.
@@ -70,7 +70,7 @@ de:
     import: Importieren
     logout: Ausloggen
     support: Support
-    title: stringer | dein rss Kumpel
+    title: margaret | dein rss Kumpel
   partials:
     action_bar:
       add_feed: Füge einen Feed hinzu
@@ -126,7 +126,7 @@ de:
         wrong_password: Das ist das falsche Passwort. Probiere es noch einmal.
       rss: RSS
       subtitle: Wilkommen zurück, Freund.
-      title: Stringer sagt
+      title: margaret sagt
   starred:
     next: Nächste
     of: von
@@ -151,6 +151,6 @@ de:
     simple: einfach
     start: Fang an zu lesen
     subtitle: Hier ist die Bedienungsanleitung.
-    title: 'Stringer ist '
+    title: 'margaret ist '
     your_feeds: deine Feeds
     your_stories: deine Geschichten

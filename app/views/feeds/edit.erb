@@ -5,7 +5,7 @@
 <div class="setup" id="add-feed-container">
   <h1><%= @feed.name %></h1>
   <hr />
-    <form id="add-feed-setup" method="POST" action="/feeds/<%= @feed.id %>">
+    <form id="add-feed-setup" class="edit-feed-form" method="POST" action="/feeds/<%= @feed.id %>">
       <input type="hidden" name="_method" value="PUT">
       <input type="hidden" name="feed_id" value="<%= @feed.id %>">
       <div class="control-group">
@@ -31,6 +31,54 @@
         </div>
       <% end %>
 
+      <fieldset class="fetch-settings">
+        <legend><%= t('feeds.edit.fetch_settings.title', default: 'Fetching') %></legend>
+
+        <label class="fetch-setting" for="feed-pause">
+          <input type="hidden" name="pause" value="0">
+          <input type="checkbox" name="pause" id="feed-pause" value="1" <%= "checked" if @feed.pause %>>
+          <%= t('feeds.edit.fetch_settings.pause', default: 'Pause this feed') %>
+        </label>
+
+        <label class="fetch-setting" for="feed-frequency">
+          <%= t('feeds.edit.fetch_settings.frequency_before', default: 'Fetch at most every') %>
+          <input type="number" name="frequency" id="feed-frequency" min="0" step="1"
+                 value="<%= @feed.frequency if @feed.frequency.to_i > 0 %>" placeholder="&ndash;">
+          <%= t('feeds.edit.fetch_settings.frequency_after', default: 'minutes') %>
+        </label>
+        <p class="fetch-setting-hint"><%= t('feeds.edit.fetch_settings.frequency_hint', default: 'Leave blank to fetch whenever feeds are updated.') %></p>
+
+        <label class="fetch-setting" for="feed-dedupe-permalink">
+          <input type="hidden" name="dedupe_permalink" value="0">
+          <input type="checkbox" name="dedupe_permalink" id="feed-dedupe-permalink" value="1" <%= "checked" if @feed.dedupe_permalink %>>
+          <%= t('feeds.edit.fetch_settings.dedupe_permalink', default: 'De-duplicate by story link') %>
+        </label>
+
+        <label class="fetch-setting" for="feed-dedupe-entryid">
+          <input type="hidden" name="dedupe_entryid" value="0">
+          <input type="checkbox" name="dedupe_entryid" id="feed-dedupe-entryid" value="1" <%= "checked" if @feed.dedupe_entryid %>>
+          <%= t('feeds.edit.fetch_settings.dedupe_entryid', default: 'De-duplicate by entry id') %>
+        </label>
+      </fieldset>
+
+    <button type="button" id="delete-feed" class="btn btn-danger pull-left" data-id="<%= @feed.id %>">
+      <i class="fas fa-bomb"></i> <%= t('feeds.edit.fields.delete', default: 'Delete feed') %>
+    </button>
     <input type="submit" id="submit" class="btn btn-primary pull-right" value="<%= t('feeds.edit.fields.submit') %>"/>
   </form>
 </div>
+
+<script type="text/javascript">
+  $(document).ready(function () {
+    $("#delete-feed").click(function () {
+      var feedId = $(this).data("id");
+      var message = <%= t('feeds.edit.delete_confirm', default: 'Delete this feed and all of its stories?').to_json %>;
+
+      if (!window.confirm(message)) { return; }
+
+      $.ajax({url: "/feeds/" + feedId, type: "DELETE"})
+        .done(function () { window.location.href = "/feeds"; })
+        .fail(function () { alert(<%= t('feeds.edit.delete_failed', default: 'The feed could not be deleted.').to_json %>); });
+    });
+  });
+</script>

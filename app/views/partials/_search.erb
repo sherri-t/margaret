@@ -1,0 +1,32 @@
+<div id="searchBarNav" class="searchnav freemodals" data-state="closed">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav(this)">&times;</a>
+  <input class="searchBar" id="searchbox" type="text" name="search" placeholder="search term..."/>
+
+  	<span class="submitSearch searchBar">Go</span>
+	<div class="searchResult">
+	  	<ul class="searchlist" id="searchlistUL">
+	  	</ul>
+	</div>
+	<div id="searchBarNavExpand" class="searchnavExpand" data-state="closed">
+	  <a href="javascript:void(0)" class="closebtn" onclick="closeNav(this)">&times;</a>
+	  <div class="searchResultExpand" id="searchContainer"></div>
+	</div>
+</div>
+<script>
+  function appendSearchElementByVal(searchItem,id,i) {
+    var li = document.createElement("li");
+    li.id=i
+    li.classList.add("searchListItem");
+    var titleTxt = document.createTextNode(searchItem.title);
+    var journalTxt=document.createTextNode(searchItem.source)
+    var dateTxt=document.createTextNode(searchItem.pretty_date)
+    var titleSpan = document.createElement("SPAN");
+    titleSpan.className = "search_item_title";
+    titleSpan.addEventListener("click",openNavResult)
+    titleSpan.appendChild(titleTxt);
+    titleSpan.appendChild(dateTxt);
+    titleSpan.appendChild(journalTxt);
+    li.appendChild(titleSpan);
+    document.getElementById("searchlistUL").appendChild(li);   
+  };
+</script>

@@ -6,7 +6,7 @@ describe FeedDiscovery do
   let(:finder) { double }
   let(:client) { class_double(HTTParty) }
   let(:parser) { class_double(Feedjira) }
-  let(:feed) { double(feed_url: url) }
+  let(:feed) { double(feed_url: url, title: "A feed") }
   let(:url) { "http://example.com" }
 
   let(:invalid_discovered_url) { "http://not-a-valid-feed.com" }

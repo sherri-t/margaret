@@ -1,12 +1,22 @@
-<div id="zen">
-  <span id="zero">&ndash; 0 &ndash;</span>
-  <p><%= t('partials.zen.rss_zero') %></p>
-  <p>
-    <small>
-      <%= t('partials.zen.gtfo') %> <span id="gtfo"><%= t('partials.zen.go_make') %></span>.
-    </small>
-  </p>
-  <p class="view-all">
-    <a href="/archive"><%= t('partials.zen.archive') %></a>
-  </p>
-</div>
+<% if Feed.none? %>
+  <div class="setup" id="no-feeds">
+    <h1><%= t('import.empty_title', default: 'Add feeds to populate this page') %></h1>
+
+    <hr />
+
+    <p class="import-hint"><%= t('import.hint', default: 'Import an OPML file from another reader, or add a single feed by its address.') %></p>
+
+    <a class="btn btn-primary" id="import-feeds" href="/feeds/import"><%= t('import.fields.import', default: 'Import') %></a>
+    <a class="btn btn-primary pull-right" id="add-single-feed" href="/feeds/new"><%= t('import.add_feed', default: 'Add a feed') %></a>
+  </div>
+<% else %>
+  <div id="zen">
+    <span id="zero">&ndash; 0 &ndash;</span>
+    <p>
+      <small><%= t('layout.back_to_work', default: 'Nothing to read.') %></small>
+    </p>
+    <p class="view-all">
+      <a href="/archive">All Items</a>
+    </p>
+  </div>
+<% end %>

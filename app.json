@@ -1,12 +1,10 @@
 {
-  "name": "Stringer",
-  "description": "A self-hosted, anti-social RSS reader.",
-  "logo": "https://raw.githubusercontent.com/swanson/stringer/master/screenshots/logo.png",
+  "name": "margaret",
+  "description": "A personal fork of Stringer, the self-hosted, anti-social RSS reader.",
   "keywords": [
     "RSS",
     "Ruby"
   ],
-  "website": "https://github.com/swanson/stringer",
   "success_url": "/heroku",
   "scripts": {
     "postdeploy": "bundle exec rake db:migrate"
@@ -34,7 +32,7 @@
     }
   },
   "addons": [
-    "heroku-postgresql:hobby-dev",
-    "scheduler:standard"
+    "heroku-postgresql",
+    "scheduler"
   ]
 }

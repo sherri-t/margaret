@@ -3,7 +3,7 @@
   <head>
     <title>
       <%= yield_content :title %>
-      <%= t('layout.title') %>
+      margaret
     </title>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -18,13 +18,19 @@
     <%= yield_content :head %>
 
     <link href="<%= stylesheet_path 'application' %>" rel="stylesheet" />
+    <link href="/stylesheets/css/all.css"rel="stylesheet"></link>
     <script src="<%= javascript_path 'application' %>"></script>
+
   </head>
   <body>
     <div id="wrap">
+    <div id="side-bar">
+      <%= render_partial :sidenote %>
+      <%= render_partial :search %>
+    </div>
       <div id="frame">
         <%= render_partial :flash %>
-        <%= render_partial :shortcuts  if current_user %>
+        <%= render_partial :shortcuts %>
         <div class="container">
           <div class="row-fluid">
             <div class="span12">
@@ -37,13 +43,41 @@
       <div id="push"></div>
     </div>
 
-    <div id="footer">
-      <%= render_partial :footer %>
-    </div>
+
 
     <script>
+      var SearchResults;
+      var CurrentSearch;
       window.i18n = {};
-      window.i18n.titleName = "<%= t('layout.title') %>";
+      window.i18n.titleName = "margaret";
+
+      function openNav(e) {
+        let nav=document.getElementById((e.getAttribute("data-nav") || e.className)+"Nav")
+        if (nav.getAttribute("data-state")=="opened"){
+            nav.style.width="0"
+            nav.setAttribute("data-state","closed")
+        }else{
+          nav.style.width = "30%";
+          nav.setAttribute("data-state","opened")
+        }
+      }
+
+      function closeNav(e) {
+        let nav=document.getElementById(e.parentElement.id)
+        if (nav.getAttribute("data-state")=="opened"){
+          if (e.parentElement.id!="searchBarNavExpand"){
+            SearchResults=[]
+            document.getElementById("searchbox").value=""
+            $("#searchlistUL").empty();
+            CurrentSearch=""
+          }
+          $("#searchContainer").empty()
+            nav.style.width="0"
+            $("#searchBarNavExpand").attr("data-state","closed")
+             $("#searchBarNavExpand")[0].style.width="0"
+            nav.setAttribute("data-state","closed")
+        }
+      }
     </script>
   </body>
 </html>

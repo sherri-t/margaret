@@ -1,72 +1,85 @@
-# Stringer on Docker
+# margaret on Docker
 
-## Quick test setup
+There is no published image, so the container is built from this repository.
 
-To quickly try out Stringer on your local machine run the following one liner:
+## With Docker Compose
+
+[docker-compose.yml](../docker-compose.yml) runs margaret and a Postgres database together. It needs two values from you:
 
 ```sh
-docker run --rm -it -e DATABASE_URL="sqlite3:':memory:'" -p 8080:8080 mdswanson/stringer
+export POSTGRES_PASSWORD=$(openssl rand -hex 16)
+export SECRET_TOKEN=$(openssl rand -hex 32)
+docker compose up -d --build
 ```
 
-Visit `http://localhost:8080` and enjoy Stringer!
+Give it a few seconds to run the database migrations, then visit `http://localhost:8080`.
 
-**One caveat**: Stringer was not designed to be used with sqlite so you might run into some issues if you
-have Stringer fetch many feeds. See [this issue](https://github.com/swanson/stringer/issues/164) for details.
+To keep those values across restarts, put them in a `.env` file next to `docker-compose.yml` instead of exporting them. That file is ignored by git.
 
-## Production ready setup using docker-compose
+## Manual setup
 
-Download [docker-compose.yml](../docker-compose.yml) and in the corresponding foler, run `docker-compose up -d`, give it a second and visit `localhost`
+1. Build the image:
 
-## Production ready manual setup
-
-The following steps can be used to setup Stringer on Docker, using a Postgres database also running on Docker.
-
-1. Setup a Docker network so the two containers we're going to create can communicate:
-
-   ```Sh
-   docker network create --driver bridge stringer
+   ```sh
+   docker build -t margaret .
    ```
 
-2. Setup a Postgres Docker container:
+2. Create a network so the two containers can talk to each other:
 
-```Sh
-docker run --detach \
-    --name stringer-postgres \
-    --restart always \
-    --volume /srv/stringer/data:/var/lib/postgresql/data \
-    --net stringer \
-    -e POSTGRES_PASSWORD=myPassword \
-    -e POSTGRES_DB=stringer \
-    postgres:9.5-alpine
-```
+   ```sh
+   docker network create --driver bridge margaret
+   ```
 
-3. Run the Stringer Docker image:
+3. Start Postgres:
 
-```sh
-docker run --detach \
-    --name stringer \
-    --net stringer \
-    --restart always \
-    -e PORT=8080 \
-    -e DATABASE_URL=postgres://postgres:myPassword@stringer-postgres/stringer \
-    -e SECRET_TOKEN=$(openssl rand -hex 20) \
-    -e FETCH_FEEDS_CRON="*/5 * * * *" \ # optional
-    -e CLEANUP_CRON="0 0 * * *" \ # optional
-    -p 127.0.0.1:8080:8080 \
-    mdswanson/stringer
-```
+   ```sh
+   docker run --detach \
+       --name margaret-postgres \
+       --restart always \
+       --volume margaret-data:/var/lib/postgresql/data \
+       --net margaret \
+       -e POSTGRES_USER=margaret \
+       -e POSTGRES_PASSWORD=myPassword \
+       -e POSTGRES_DB=margaret \
+       postgres:16-alpine
+   ```
 
-That's it! You now have a fully working Stringer instance up and running!
+4. Start margaret:
 
-For production use it's recommended to put a reverse proxy in front of Stringer.
+   ```sh
+   docker run --detach \
+       --name margaret \
+       --net margaret \
+       --restart always \
+       -e PORT=8080 \
+       -e DATABASE_URL=postgres://margaret:myPassword@margaret-postgres/margaret \
+       -e SECRET_TOKEN=$(openssl rand -hex 32) \
+       -p 127.0.0.1:8080:8080 \
+       margaret
+   ```
+
+## Settings
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DATABASE_URL` | none, required | Postgres connection URL |
+| `SECRET_TOKEN` | random on each start | Session signing secret; set it so logins survive a restart |
+| `PORT` | `8080` | Port the web server listens on |
+| `FETCH_INTERVAL_MINUTES` | `5` | Minutes between feed fetches |
+| `CLEANUP_INTERVAL_HOURS` | `0` (off) | Hours between deletions of old read, unstarred stories |
+| `CLEANUP_AFTER_DAYS` | `30` | Age at which those stories are deleted |
+| `LOCALE` | `en` | Interface language |
+| `ENFORCE_SSL` | unset | Set to `true` to redirect all requests to HTTPS |
+
+## Reverse proxy
+
+For anything beyond your own machine, put a reverse proxy with TLS in front of the container.
 
 Caddy (https://caddyserver.com/):
 
 ```
-stringer.example.org {
-	proxy / localhost:8080 {
-      transparent
-	}
+margaret.example.org {
+	reverse_proxy localhost:8080
 }
 ```
 
@@ -74,48 +87,27 @@ Nginx (https://nginx.org/):
 
 ```
 server {
-        listen      [::]:80;
         listen      80;
-        server_name stringer.example.org;
-        access_log  /var/log/nginx/stringer.example.org-access.log;
-        error_log   /var/log/nginx/stringer.example.org-error.log;
-
-        return 301 https://$host:443$request_uri;
+        listen      [::]:80;
+        server_name margaret.example.org;
+        return 301 https://$host$request_uri;
 }
 
 server {
-        server_name stringer.example.org;
-
-        access_log  /var/log/nginx/stringer.example.org-access.log;
-        error_log   /var/log/nginx/stringer.example.org-error.log;
-
-        listen      [::]:443 ssl http2;
         listen      443 ssl http2;
+        listen      [::]:443 ssl http2;
+        server_name margaret.example.org;
 
-        # see https://mozilla.github.io/server-side-tls/ssl-config-generator/
-        # for ssl best practices.
-        # Or use Letsencrypt, with certbot.
-        ssl_certificate ssl/fullchain.pem;;
+        ssl_certificate     ssl/fullchain.pem;
         ssl_certificate_key ssl/privatekey.pem;
-		
 
-        location    / {
-                gzip on;
-                gzip_min_length  1100;
-                gzip_buffers  4 32k;
-                gzip_types    text/css text/javascript text/xml text/plain text/x-component application/javascript application/x-javascript application/json application/xml  application/rss+xml font/truetype application/x-font-ttf font/opentype application/vnd.ms-fontobject image/svg+xml;
-                gzip_vary on;
-                gzip_comp_level  6;
-
+        location / {
                 proxy_pass  http://localhost:8080;
                 proxy_http_version 1.1;
-                proxy_set_header Upgrade $http_upgrade;
-                proxy_set_header Connection "upgrade";
                 proxy_set_header Host $http_host;
                 proxy_set_header X-Forwarded-Proto $scheme;
                 proxy_set_header X-Forwarded-For $remote_addr;
                 proxy_set_header X-Forwarded-Port $server_port;
-                proxy_set_header X-Request-Start $msec;
         }
 }
 ```

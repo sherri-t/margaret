@@ -3,23 +3,18 @@
     <div class="span6">
       <ul class="footer-links">
         <% if current_user %>
-          <li><a href="/logout"><%= t('layout.logout') %></a></li>
+          <li><a href="/logout">Logout</a></li>
           <li class="muted">·</li>
-          <li><a href="/feeds/import"><%= t('layout.import') %></a></li>
+          <li><a href="/feeds/import">Import</a></li>
           <li class="muted">·</li>
-          <li><a href="/feeds/export"><%= t('layout.export') %></a></li>
+          <li><a href="/feeds/export">Export</a></li>
           <li class="muted">·</li>
           <li><a href="#shortcuts" data-toggle="modal"><i class="icon-keyboard"></i></a></li>
           <li class="muted">·</li>
         <% end %>
 
-        <li><a href="https://github.com/swanson/stringer"><%= t('layout.support') %></a></li>
       </ul>
     </div>
-    <div class="span6">
-      <p class="pull-right">
-        <b><%= t('layout.hey') %></b> <%= t('layout.back_to_work') %>
-      </p>
-    </div>
+   
   </div>
 </div>

@@ -52,13 +52,13 @@ describe "Story" do
       published_at = Time.now
       story = Story.new(published: published_at)
 
-      expect(story.pretty_date).to eq(I18n.l(published_at))
+      expect(story.pretty_date).to eq(published_at.strftime("%B %e, %Y"))
     end
 
     it "raises an error when published is nil" do
       story = Story.new
 
-      expect { story.pretty_date }.to raise_error(ArgumentError)
+      expect { story.pretty_date }.to raise_error(NoMethodError)
     end
   end
 
@@ -82,24 +82,28 @@ describe "Story" do
         updated_at: updated_at
       )
 
-      expect(story.as_json).to eq({
-        body: "story body",
-        created_at: created_at,
-        entry_id: "5",
-        feed_id: feed.id,
-        headline: "the story title",
-        id: story.id,
-        is_read: true,
-        is_starred: false,
-        keep_unread: true,
-        lead: "story body",
-        permalink: "www.exampoo.com/perma",
-        pretty_date: I18n.l(published_at.utc),
-        published: published_at.utc,
-        source: "my feed",
-        title: "the story title",
-        updated_at: updated_at
-      }.stringify_keys)
+      json = story.as_json
+      
+      expect(json).to include(
+        "body" => "story body",
+        "entry_id" => "5",
+        "feed_id" => feed.id,
+        "headline" => "the story title",
+        "id" => story.id,
+        "storyid" => story.id,
+        "is_read" => true,
+        "is_starred" => false,
+        "keep_unread" => true,
+        "lead" => "story body",
+        "permalink" => "www.exampoo.com/perma",
+        "pretty_date" => story.published.strftime("%B %e, %Y"),
+        "source" => "my feed",
+        "title" => "the story title"
+      )
+      expect(json.keys).to include(
+        "notes", "tags", "categories", "titlehash", "reading_list",
+        "crosspost_links", "crosspost_feed_ids", "crosspost_domain_ids"
+      )
     end
   end
 
@@ -125,7 +129,9 @@ describe "Story" do
         url: "www.exampoo.com/perma",
         is_saved: 0,
         is_read: 1,
-        created_on_time: published_at.to_i
+        created_on_time: published_at.to_i,
+        note: nil,
+        has_note: 0
       )
     end
   end

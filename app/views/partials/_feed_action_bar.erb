@@ -1,22 +1,25 @@
-<div class="row-fluid">
+<div class="row-fluid" id="feed-action-bar">
   <div class="pull-left">
-    <a class="btn" id="home" href="/news" title="<%= t('partials.feed_action_bar.home') %>">
-      <i class="icon-reply"></i>
+    <span class="sideNote" onclick="openNav(this)" title="Notes">&#9776;</span> 
+    <a class="btn" id="open-search" data-nav="searchBar" onclick="openNav(this)" title="Search notes and feeds"><i class="fas fa-search"></i></a>
+    <a class="btn" id="home" href="/news" title="Home">
+      <i class="fas fa-rss"></i>
     </a>
   </div>
 
   <div class="pull-right">
-    <a class="btn btn-primary" id="starred" href="/starred" title="<%= t('partials.feed_action_bar.starred_stories') %>">
-      <i class="icon-star"></i>
+    <a class="btn btn-primary" id="starred" href="/starred" title="Starred">
+      <i class="fas fa-star"></i>
     </a>
-    <a class="btn btn-primary" id="archive" href="/archive" title="<%= t('partials.feed_action_bar.archived_stories') %>">
-      <i class="icon-time"></i>
+    <a class="btn btn-primary" id="archive" href="/archive" title="Archived">
+      <i class="fas fa-brain"></i>
     </a>
-    <a class="btn btn-primary" id="feeds" href="/feeds" title="<%= t('partials.feed_action_bar.feeds') %>">
-      <i class="icon-list"></i>
+    <a class="btn btn-primary" id="feeds" href="/feeds" title="Feeds">
+      <i class="fas fa-stream"></i>
     </a>
-    <a class="btn btn-primary" id="add-feed" href="/feeds/new" title="<%= t('partials.feed_action_bar.add_feed') %>">
-      <i class="icon-plus"></i>
+    <a class="btn btn-primary" id="add-feed" href="/feeds/new" title="Add">
+      <i class="fas fa-atom"></i>
     </a>
   </div>
 </div>
+

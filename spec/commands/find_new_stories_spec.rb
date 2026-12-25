@@ -59,5 +59,18 @@ describe FindNewStories do
       result = FindNewStories.new(feed, 1, nil, nil).new_stories
       expect(result).not_to include(stories_older_than_3_days)
     end
+
+    context "the latest stored entry id is the shortened form" do
+      it "stops at the entry whose path matches it" do
+        allow(StoryRepository).to receive(:exists?).and_return(false)
+        new_story = double(published: nil, id: "https://example.com/posts/2")
+        stored_story = double(published: nil, id: "https://example.com/posts/1")
+        feed = double(entries: [new_story, stored_story])
+
+        result = FindNewStories.new(feed, 1, Time.new(2013, 1, 2), "posts/1").new_stories
+
+        expect(result).to eq([new_story])
+      end
+    end
   end
 end

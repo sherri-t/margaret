@@ -1,0 +1,54 @@
+<div id="sideNoteNav" class="sidenav" data-state="closed">
+  <a href="javascript:void(0)" class="closebtn" onclick="closeNav(this)">&times;</a>
+     <textarea id="newSidenoteInput" style="width:90%"></textarea>
+    <span class="addSidenoteBtn">Add</span>
+    <ul class="sidenotelist" id="sidenoteUL">
+    </ul>
+</div>
+<script>
+
+  var close = document.getElementsByClassName("close");
+  var i;
+  for (i = 0; i < close.length; i++) {
+    close[i].onclick = function() {
+      var div = this.parentElement;
+      div.style.display = "none";
+    }
+  }
+  function appendSidenoteElementByVal(inputValue,id) {
+    var li = document.createElement("li");
+    li.id=id
+    li.classList.add("sidenotelistitem");
+    var t = document.createTextNode(inputValue);
+    li.appendChild(t);
+    div
+    var div = document.createElement("div");
+    div.classList.add("sidenotelistitem");
+    div.appendChild(li)
+    if (inputValue === '') {
+     return;
+    } else {
+      document.getElementById("sidenoteUL").appendChild(div);
+    }
+    document.getElementById("newSidenoteInput").value = "";
+
+    var span = document.createElement("SPAN");
+    var txt = document.createTextNode("\u00D7");
+    span.className = "item_close";
+    span.appendChild(txt);
+    span.addEventListener("click",hideNote)
+    li.appendChild(span);
+
+    for (i = 0; i < close.length; i++) {
+      close[i].onclick = function() {
+        var div = this.parentElement;
+        div.style.display = "none";
+      }
+    }
+  };
+  function hideNote(e){
+    $.post("/sidenotes/hide", { id: this.parentElement.id}, function(result){
+    });
+    this.parentElement.style.display = "none";
+  }
+</script>

@@ -51,7 +51,7 @@ ja:
       flash:
         passwords_dont_match: パスワード（確認）と一致しません、もう一度試して下さい
       subtitle: ユーザは「あなた」ただひとり
-      title: Stringerは
+      title: margaretは
   flash:
     cookies_required: 正常に動作するためにクッキーを有効にして下さい
     js_required: 正常に動作するためにJavascriptを有効にして下さい
@@ -70,7 +70,7 @@ ja:
     import: 読み込み
     logout: ログアウト
     support: サポート
-    title: stringer | your rss buddy
+    title: margaret | your rss buddy
   partials:
     action_bar:
       add_feed: フィードを追加する
@@ -126,7 +126,7 @@ ja:
         wrong_password: パスワードが違います。もう一度試して下さい
       rss: RSS
       subtitle: おかえり
-      title: Stringer speaks
+      title: margaret speaks
   starred:
     next: 次
     of: の
@@ -151,6 +151,6 @@ ja:
     simple: シンプル
     start: 読みはじめよう
     subtitle: 取り扱い説明です
-    title: Stringerは
+    title: margaretは
     your_feeds: your feeds
     your_stories: your stories

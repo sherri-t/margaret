@@ -7,7 +7,11 @@
 <div id="action-bar">
   <%= render_partial :action_bar, { stories: @unread_stories } %>
 </div>
+<div id="side-bar">
+  <%= render_partial :sidenote %>
+  <%= render_partial :search %>
 
+</div>
 <% if @unread_stories.empty? %>
   <%= render_partial :zen %>
 <% else %>
@@ -16,5 +20,6 @@
   <div id="stories">
     <ul id="story-list">
     </ul>
+    <%= render_partial :story_modals %>
   </div>
 <% end %>

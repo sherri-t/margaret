@@ -5,11 +5,11 @@ The first step is installing some essential dependencies from your VPS's package
 
 #### Ubuntu/Debian
 
-    sudo apt-get install git libxml2-dev libxslt-dev libcurl4-openssl-dev libpq-dev libsqlite3-dev build-essential postgresql libreadline-dev
+    sudo apt-get install git libxml2-dev libxslt-dev libcurl4-openssl-dev libpq-dev build-essential postgresql libreadline-dev nodejs
 
 #### CentOS/Fedora
 
-    sudo yum install git libxml2-devel libxslt-devel curl-devel postgresql-devel sqlite-devel  make automake gcc gcc-c++ postgresql-server readline-devel openssl-devel
+    sudo yum install git libxml2-devel libxslt-devel curl-devel postgresql-devel  make automake gcc gcc-c++ postgresql-server readline-devel openssl-devel nodejs
 
 On CentOS after installing Postgres, I needed to run these commands, Fedora likely the same.
 
@@ -17,7 +17,7 @@ On CentOS after installing Postgres, I needed to run these commands, Fedora like
 
 #### Arch Linux
 
-    pacman -S git postgresql base-devel libxml2 libxslt curl sqlite readline postgresql-libs
+    pacman -S git postgresql base-devel libxml2 libxslt curl readline postgresql-libs nodejs
 
 Here are some Arch specific instructions for setting up postgres
 
@@ -31,41 +31,41 @@ Here are some Arch specific instructions for setting up postgres
 Set up the database
 ===================
 
-Create a postgresql user to own the database Stringer will use, you will need to create a password too, make a note of it.
+Create a postgresql user to own the database margaret will use, you will need to create a password too, make a note of it.
 
-    sudo -u postgres createuser -D -A -P stringer
+    sudo -u postgres createuser -D -A -P margaret
 
-Now create the database Stringer will use
+Now create the database margaret will use
 
-    sudo -u postgres createdb -O stringer stringer_live
+    sudo -u postgres createdb -O margaret margaret_live
 
-Create your stringer user
+Create your margaret user
 =========================
 
-We will run stringer as it's own user for security, also we will be installing a specific version of ruby to stringer user's home directory, this saves us worrying whether the version of ruby and some dependencies provided by your distro are compatible with Stringer.
+We will run margaret as it's own user for security, also we will be installing a specific version of ruby to margaret user's home directory, this saves us worrying whether the version of ruby and some dependencies provided by your distro are compatible with margaret.
 
-    sudo useradd stringer -m -s /bin/bash
-    sudo su -l stringer
+    sudo useradd margaret -m -s /bin/bash
+    sudo su -l margaret
 
-Always use -l switch when you switch user to your stringer user, without it your modified .bash_profile or .profile file will be ignored.
+Always use -l switch when you switch user to your margaret user, without it your modified .bash_profile or .profile file will be ignored.
 
-Install Ruby for your stringer user
+Install Ruby for your margaret user
 ===================================
 
 We are going to use Rbenv to manage the version of Ruby you use.
 
     cd
-    git clone git://github.com/sstephenson/rbenv.git .rbenv
+    git clone https://github.com/rbenv/rbenv.git .rbenv
     echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> $HOME/.bash_profile
     echo 'eval "$(rbenv init -)"' >> $HOME/.bash_profile
-    git clone git://github.com/sstephenson/ruby-build.git $HOME/.rbenv/plugins/ruby-build
+    git clone https://github.com/rbenv/ruby-build.git $HOME/.rbenv/plugins/ruby-build
     source ~/.bash_profile
 
-    rbenv install 2.6.5
-    rbenv local 2.6.5
+    rbenv install 3.2.2
+    rbenv local 3.2.2
     rbenv rehash
 
-We also need to install bundler which will handle Stringer's dependencies
+We also need to install bundler which will handle margaret's dependencies
 
     gem install bundler
     rbenv rehash
@@ -74,29 +74,29 @@ We will also need foreman to run our app
 
     gem install foreman
 
-Install Stringer and set it up
+Install margaret and set it up
 ==============================
 
-Grab Stringer from github
+Grab margaret from github
 
-    git clone https://github.com/swanson/stringer.git
-    cd stringer
+    git clone https://github.com/sherri-t/margaret.git
+    cd margaret
 
-Use bundler to grab and build Stringer's dependencies
+Use bundler to grab and build margaret's dependencies
 
     bundle install
     rbenv rehash
 
-Stringer uses environment variables to configure the application. Edit these values to reflect your settings.
+margaret uses environment variables to configure the application. Edit these values to reflect your settings.
 
-    echo 'export DATABASE_URL="postgres://stringer:EDIT_ME@localhost/stringer_live"' >> $HOME/.bash_profile
+    echo 'export DATABASE_URL="postgres://margaret:EDIT_ME@localhost/margaret_live"' >> $HOME/.bash_profile
     echo 'export RACK_ENV="production"' >> $HOME/.bash_profile
     echo "export SECRET_TOKEN=`openssl rand -hex 20`" >> $HOME/.bash_profile
     source ~/.bash_profile
 
-Tell stringer to run the database in production mode, using the `postgres` database you created earlier.
+Tell margaret to run the database in production mode, using the `postgres` database you created earlier.
 
-    cd $HOME/stringer
+    cd $HOME/margaret
     rake db:migrate RACK_ENV=production
 
 Run the application:
@@ -110,32 +110,32 @@ Set up a cron job to parse the rss feeds.
 add the lines
 
     SHELL=/bin/bash
-    PATH=/home/stringer/.rbenv/bin:/bin/:/usr/bin:/usr/local/bin/:/usr/local/sbin
-    */10 * * * *  source $HOME/.bash_profile; cd $HOME/stringer/; bundle exec rake fetch_feeds;
+    PATH=/home/margaret/.rbenv/bin:/bin/:/usr/bin:/usr/local/bin/:/usr/local/sbin
+    */10 * * * *  source $HOME/.bash_profile; cd $HOME/margaret/; bundle exec rake fetch_feeds;
 
-Manage Stringer With Systemd
+Manage margaret With Systemd
 ============================
 
-You may want to manage Stringer as a systemd service on distributions come with systemd.
+You may want to manage margaret as a systemd service on distributions come with systemd.
 
-As stringer user, export app service files with foreman:
+As margaret user, export app service files with foreman:
 
-    cd ~/stringer
+    cd ~/margaret
     mkdir systemd-services
-    foreman export systemd systemd-services -a stringer -u stringer
+    foreman export systemd systemd-services -a margaret -u margaret
 
-Logout stringer user, install systemd services:
+Logout margaret user, install systemd services:
 
-    sudo cp -a ~stringer/stringer/systemd-services/* /etc/systemd/system
+    sudo cp -a ~margaret/margaret/systemd-services/* /etc/systemd/system
 
-As stringer user, close existing Stringer instance:
+As margaret user, close existing margaret instance:
 
     exit # exit racksh and app
 
 Start app as a systemd service and make app run at startup
 
-    sudo systemctl start stringer.target
-    sudo systemctl enable stringer.target
+    sudo systemctl start margaret.target
+    sudo systemctl enable margaret.target
 
 Reverse Proxy With Nginx
 ========================
@@ -160,24 +160,24 @@ server {
 }
 ```
 
-Deploy Stringer With Passenger And Apache
+Deploy margaret With Passenger And Apache
 =========================================
 
-You may want to run Stringer with the existing Apache server. We need to install
+You may want to run margaret with the existing Apache server. We need to install
 *mod_passenger* and edit few files.
 
 The installation of *mod_passenger* depends on VPS's system distribution release.
 Offical installation guide is available at [Passenger Library](https://www.phusionpassenger.com/library/install/apache/install/oss/)
 
 After validating the *mod_passenger* install, we will fetch dependencies again
-to meet Passenger's default GEM_HOME set. As stringer user:
+to meet Passenger's default GEM_HOME set. As margaret user:
 
-    cd ~/stringer
+    cd ~/margaret
     bundle install --path vendor/bundle
 
 Edit database.yml with correct database url:
 
-    cd ~/stringer
+    cd ~/margaret
     sed -i "s|url: .*|url: $DATABASE_URL|" config/database.yml
 
 Add VirtualHost to your Apache installation, here's a sample configuration:
@@ -185,14 +185,14 @@ Add VirtualHost to your Apache installation, here's a sample configuration:
 ```bash
 <VirtualHost *:80>
     ServerName example.com
-    DocumentRoot /home/stringer/stringer/app/public
+    DocumentRoot /home/margaret/margaret/app/public
 
     PassengerEnabled On
-    PassengerAppRoot /home/stringer/stringer
-    PassengerRuby /home/stringer/.rbenv/shims/ruby
+    PassengerAppRoot /home/margaret/margaret
+    PassengerRuby /home/margaret/.rbenv/shims/ruby
     # PassengerLogFile /dev/null # don't flow logs to apache error.log
 
-    <Directory /home/stringer/stringer/app/public>
+    <Directory /home/margaret/margaret/app/public>
         Options FollowSymLinks
         Require all granted
         AllowOverride All

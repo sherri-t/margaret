@@ -28,7 +28,7 @@ def app_require(file)
 end
 
 def app
-  Stringer
+  Margaret
 end
 
 def session

@@ -15,6 +15,15 @@
       StoryApp.moveCursorUp();
       StoryApp.openCurrentSelection();
     });
+    Mousetrap.bind("down", function() {
+      StoryApp.moveCursorDown();
+      StoryApp.openCurrentSelection();
+    });
+
+    Mousetrap.bind("up", function() {
+      StoryApp.moveCursorUp();
+      StoryApp.openCurrentSelection();
+    });
 
     Mousetrap.bind("n", function() {
       StoryApp.moveCursorDown();

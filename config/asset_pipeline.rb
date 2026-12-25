@@ -8,7 +8,7 @@ module AssetPipeline
     end
 
     append_paths(app)
-    configure_development(app)
+    ##configure_development(app)
     configure_production(app)
     register_helpers(app)
   end
@@ -30,7 +30,8 @@ module AssetPipeline
   def configure_production(app)
     app.configure :production do
       app.sprockets.css_compressor = :scss
-      app.sprockets.js_compressor = :uglify
+      # harmony: the application script uses ES6 syntax (let, arrow functions).
+      app.sprockets.js_compressor = Sprockets::UglifierCompressor.new(harmony: true)
     end
   end
 
@@ -38,7 +39,7 @@ module AssetPipeline
     Sprockets::Helpers.configure do |config|
       config.environment = app.sprockets
       config.prefix = "/assets"
-      config.debug = true if app.development?
+   ##   config.debug = true if app.development?
       config.digest = true if app.production?
     end
 

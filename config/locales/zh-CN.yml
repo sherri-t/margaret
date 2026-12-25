@@ -51,7 +51,7 @@ zh-CN:
       flash:
         passwords_dont_match: 两次输入的密码不同，麻烦你重新输入啦。
       subtitle: 这里将只会有一个用户，那就是你
-      title: Stringer是
+      title: margaret是
   flash:
     cookies_required: 抱歉，你的浏览器禁用了Cookie记录功能。为了你的正常使用，请开启浏览器的Cookie功能。
     js_required: 抱歉，你的浏览器禁用了Javascript脚本。为了你的正常使用，请开启脚本功能。
@@ -70,7 +70,7 @@ zh-CN:
     import: 导入
     logout: 退出
     support: 支持
-    title: stringer | your rss buddy
+    title: margaret | your rss buddy
   partials:
     action_bar:
       add_feed: 添加新订阅
@@ -126,7 +126,7 @@ zh-CN:
         wrong_password: 你输入的密码错误，麻烦重新输入啦
       rss: RSS
       subtitle: 欢迎回来，我的朋友。
-      title: Stringer speaks
+      title: margaret speaks
   starred:
     next: 下一页
     of: of
@@ -151,6 +151,6 @@ zh-CN:
     simple: simple
     start: 开始阅读吧！
     subtitle: 这是一份简单的指导手册。
-    title: 'Stringer is '
+    title: 'margaret is '
     your_feeds: 你的订阅列表
     your_stories: 你订阅的内容

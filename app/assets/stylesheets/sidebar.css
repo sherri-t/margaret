@@ -1,0 +1,292 @@
+#side-bar{
+  width: 0;
+  height: 0;
+}
+#sideNoteNav{
+  display:flex;
+  flex-direction:column;
+}
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #0a022b;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.sidenav a:hover {
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+  margin-top: 5px;
+}
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+.sideNote {
+  font-size:20px;
+  cursor:pointer;
+}
+ul.sidenotelist {
+  margin: 0;
+  padding: 0;
+}
+
+ul.sidenotelist li.sidenotelistitem {
+  cursor: pointer;
+  position: relative;
+  padding: 12px 8px 12px 40px;
+  list-style-type: none;
+  background: #eee;
+  font-size: 18px;
+  transition: 0.2s;
+  
+  /* make the list items unselectable */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+ul.sidenotelist li.sidenotelistitem:nth-child(odd) {
+  background: #f9f9f9;
+}
+
+/* Darker background-color on hover */
+ul.sidenotelist li.sidenotelistitem:hover {
+  background: #ddd;
+}
+ul.sidenotelist li.sidenotelistitem.checked {
+  background: #888;
+  color: #fff;
+  text-decoration: line-through;
+}
+
+/* Add a "checked" mark when clicked on */
+ul.sidenotelist li.sidenotelistitem.checked::before {
+  content: '';
+  position: absolute;
+  border-color: #fff;
+  border-style: solid;
+  border-width: 0 2px 2px 0;
+  top: 10px;
+  left: 16px;
+  transform: rotate(45deg);
+  height: 15px;
+  width: 7px;
+}
+.addSidenoteBtn {
+  padding: 5px;
+  width: 15%;
+  background: #d9d9d9;
+  color: #555;
+  float: left;
+  text-align: center;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+  border-radius: 0;
+  margin-left: 5px;
+  margin-bottom: 5px;
+
+}
+.addSidenoteBtn:hover {
+  background-color: #bbb;
+}
+.item_close{
+  float:right;
+}
+.searchBar{
+  padding:0px 10px 0px 10px;
+}
+
+.searchBar.active {
+  background: rgba(0, 0, 0, 0.4);
+  width: 500px;
+}
+.searchnav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #0a022b;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+
+.searchnav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.searchnav a:hover {
+  color: #f1f1f1;
+}
+.submitSearch{
+  padding: 5px;
+  margin-left:2px; 
+  color:#9597a4;
+  font-weight: 200;
+}
+.submitSearch:hover{
+  font-weight: 400;
+}
+.searchnav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+@media screen and (max-height: 450px) {
+  .searchnav {padding-top: 15px;}
+  .searchnav a {font-size: 18px;}
+}
+
+
+.searchnavExpand {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  background-color: #0a022b;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+}
+.searchnavExpand a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+.searchnavExpand a:hover {
+  color: #f1f1f1;
+}
+.searchnavExpand .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+  margin-top: 5px;
+}
+@media screen and (max-height: 450px) {
+  .searchnavExpand {padding-top: 15px;}
+  .searchnavExpand a {font-size: 18px;}
+}
+.searchListItem:hover {
+  font-weight: 400;
+}
+.searchRow {
+  color: #9597a4;
+}
+
+h2.searchRow {
+  font-size: 2em;
+  font-weight: 400;
+}
+h4.searchRow {
+  font-size: 1em;
+  font-weight: 100;
+  margin: 0px 0px 4px 0px;
+  padding-left: 15px;
+}
+p.searchRow {
+  font-size: 0.7em;
+  font-style: italic;
+  font-weight: 100;
+  margin: 0px 0px 0px 10px;
+
+}
+.categories-modal {
+  display: none;
+  opacity:1;
+  position: absolute; 
+  padding-top: 50px;
+  left: 0; 
+  top: 0;
+  /*width: 30%;*/
+  /* width: :0%; (invalid, was ignored by browsers) */
+  height: 100%; 
+}
+.categories-modal a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+.categories-modal-content {
+  position: relative; 
+  padding: 20px; 
+  margin: auto; 
+  width: 75%;  
+  -webkit-animation-name: animatetop;
+  -webkit-animation-duration: 0.4s;
+  animation-name: animatetop;
+  animation-duration: 0.4s
+}
+
+.categories-modal a:hover {
+  color: #f1f1f1;
+}
+.categories-clse-btn {
+  float: right; 
+  color: white; 
+  font-size: 24px;  
+  font-weight: bold;
+}
+
+ul.categorieslist {
+  margin: 0;
+  padding: 0;
+}
+ul.categorieslist li.categorieslistitem {
+  cursor: pointer;
+  position: relative;
+  padding: 12px 8px 12px 40px;
+  list-style-type: none;
+  background: #eee;
+  font-size: 18px;
+  transition: 0.2s;
+  
+  /* make the list items unselectable */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}

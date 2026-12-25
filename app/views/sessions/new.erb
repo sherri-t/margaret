@@ -1,7 +1,5 @@
 <div class="setup" id="feed-setup">
-  <h1><%= t('sessions.new.title') %> <span class="orange"><%= t('sessions.new.rss') %></span>.</h1>
-  <h2><%= t('sessions.new.subtitle') %></h2>
-
+  <h1>margaret<span class="orange">RSS</span>.</h1>
   <hr />
 
   <form method="POST" id="login" action="/login">
@@ -9,8 +7,8 @@
     <div class="control-group">
       <input name="password" id="password" type="password" autofocus />
       <i class="icon-lock field-icon"></i>
-      <label id="password-label" class="field-label" for="password"><%= t('sessions.new.fields.password') %></label>
+      <label id="password-label" class="field-label" for="password">Password</label>
     </div>
-    <input type="submit" value="<%= t('sessions.new.fields.submit') %>" class="btn btn-primary pull-right" />
+    <input type="submit" value="Login" class="btn btn-primary pull-right" />
   </form>
 </div>

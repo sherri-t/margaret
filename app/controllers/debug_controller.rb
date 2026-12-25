@@ -1,6 +1,6 @@
 require_relative "../models/migration_status"
 
-class Stringer < Sinatra::Base
+class Margaret < Sinatra::Base
   get "/debug" do
     erb :debug, locals: {
       queued_jobs_count: Delayed::Job.count,

@@ -51,7 +51,7 @@ pt:
       flash:
         passwords_dont_match: Ei, a password de confirmação não está correcta. Tente novamente.
       subtitle: 'Existe apenas um utilizador: você.'
-      title: Stringer é
+      title: margaret é
   flash:
     cookies_required: 
     js_required: 
@@ -70,7 +70,7 @@ pt:
     import: 
     logout: Sair
     support: Suporte
-    title: stringer | o seu amigo rss
+    title: margaret | o seu amigo rss
   partials:
     action_bar:
       add_feed: Adicionar uma feed
@@ -126,7 +126,7 @@ pt:
         wrong_password: Esta password está incorreta. Tente novamente.
       rss: RSS
       subtitle: Bem vindo novamente, amigo.
-      title: Stringer fala
+      title: margaret fala
   starred:
     next: 
     of: 
@@ -151,6 +151,6 @@ pt:
     simple: simples
     start: Começar a ler
     subtitle: Aqui está o manual de instruções.
-    title: 'Stringer é '
+    title: 'margaret é '
     your_feeds: as seus feeds
     your_stories: as suas histórias

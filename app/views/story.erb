@@ -1,0 +1,15 @@
+<div id="action-bar">
+  <%= render_partial :search_item_action_bar %>
+</div>
+
+<div id="feed-title">
+  <%= @feed.name %>
+</div>
+
+<%= render_js :stories, { stories: @stories } %>
+
+<div id="stories">
+  <ul id="story-list">
+  </ul>
+  <%= render_partial :story_modals %>
+</div>

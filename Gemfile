@@ -3,29 +3,25 @@ ruby File.read(ruby_version_file).chomp if File.readable?(ruby_version_file)
 source "https://rubygems.org"
 
 group :production do
-  gem "pg"
   gem "unicorn"
 end
 
 group :development do
   gem "rubocop", require: false
-  gem "sqlite3"
 end
 
 group :development, :test do
   gem "capybara"
-  gem "coveralls", "> 0.8", require: false
   gem "faker"
   gem "pry-byebug"
   gem "rack-test"
   gem "rspec"
   gem "rspec-html-matchers"
-  gem "shotgun"
-  gem "simplecov"
+  gem "simplecov", require: false
   gem "timecop"
 end
 
-gem "activerecord", "~> 5.0"
+gem "activerecord", "~> 8.0"
 gem "bcrypt"
 gem "delayed_job"
 gem "delayed_job_active_record"
@@ -35,12 +31,15 @@ gem "httparty"
 gem "i18n"
 gem "loofah"
 gem "nokogiri"
+gem "pg"
+gem "pg_search"
 gem "rack-protection"
 gem "racksh"
+gem "rackup"
 gem "rack-ssl"
 gem "rake"
 gem "sass"
-gem "sinatra"
+gem "sinatra", "~> 4.2"
 gem "sinatra-activerecord"
 gem "sinatra-contrib"
 gem "sinatra-flash"
@@ -48,4 +47,6 @@ gem "sprockets"
 gem "sprockets-helpers"
 gem "thread"
 gem "uglifier"
+gem "webrick"
 gem "will_paginate"
+gem "xml-simple"

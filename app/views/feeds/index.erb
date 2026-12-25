@@ -12,10 +12,12 @@
 </div>
 <% else %>
   <div id="add-some-feeds">
-    <p><%= t('feeds.index.add_some_feeds', :add => '<a href="/feeds/new">'+t('feeds.index.add')+'</a>') %></p>
+    <p><a href="/feeds/new">Add some feeds.</a></p>
   </div>
 <% end %>
-
+<div id="footer">
+    <%= render_partial :footer %>
+</div>
 <script type="text/javascript">
   $(document).ready(function () {
     $(".status").tooltip();
